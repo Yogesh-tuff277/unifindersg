@@ -1,0 +1,1050 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UnifinderSg — Where do your grades sit at NUS, NTU &amp; SMU?</title>
+<meta name="description" content="See exactly where your A-Level or IB result sits against published NUS, NTU and SMU grade profiles, with a data-integrity audit on every figure. Exploration only, not an admission prediction.">
+<meta name="theme-color" content="#070B16">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6FA;--card:#fff;--ink:#0E1424;--mut:#5B6478;--line:#E1E4EE;--acc:#5B5BF0;--acc2:#00C2A8;--hot:#FF6B6B;--gl:rgba(255,255,255,.7);--sh:0 10px 40px -12px rgba(30,40,90,.18);color-scheme:light}
+[data-t=dark]{--bg:#070B16;--card:#0F1628;--ink:#EEF1FA;--mut:#98A2BC;--line:#1F2840;--gl:rgba(15,22,40,.7);--sh:0 10px 40px -12px #000;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:15px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,.disp{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+.mono{font-family:'JetBrains Mono',monospace}
+.aurora{position:fixed;inset:-20%;z-index:-1;filter:blur(90px);opacity:.5;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;animation:fl 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:5%;top:0;background:var(--acc)}
+.aurora i:nth-child(2){width:38vw;height:38vw;right:5%;top:10%;background:var(--acc2);animation-delay:-6s}
+.aurora i:nth-child(3){width:30vw;height:30vw;left:40%;top:40%;background:var(--hot);opacity:.5;animation-delay:-11s}
+[data-t=dark] .aurora{opacity:.28}
+@keyframes fl{to{transform:translate(8vw,6vh) scale(1.15)}}
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;padding:12px 5vw;padding-top:calc(12px + env(safe-area-inset-top));background:var(--gl);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav b{font:800 19px 'Bricolage Grotesque';margin-right:auto}nav b span{color:var(--acc)}
+nav a{color:var(--mut);text-decoration:none;font-size:13.5px;font-weight:500}nav a:hover{color:var(--ink)}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{border:0;border-radius:99px;padding:11px 22px;font-weight:600;background:var(--ink);color:var(--bg);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px var(--acc)}
+.btn.p{background:linear-gradient(135deg,var(--acc),#8A5BF0);color:#fff}
+.ghost{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;color:var(--mut);transition:.15s}
+.ghost:hover,.ghost.on{border-color:var(--acc);color:var(--acc)}.ghost.on{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.wrap{max-width:1080px;margin:auto;padding:0 5vw}
+.hero{padding:9vh 0 5vh;text-align:center}
+.hero h1{font-size:clamp(2.3rem,6.5vw,4.6rem);line-height:1.03;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:620px;margin:1.2rem auto 1.8rem;color:var(--mut);font-size:17px}
+.stats{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:2rem}
+.stats div{font-size:12px;color:var(--mut)}.stats b{display:block;font:800 26px 'Bricolage Grotesque';color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--sh)}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px;margin-bottom:16px}
+.seg button{border:0;background:none;padding:7px 18px;border-radius:99px;font-weight:600;font-size:13.5px;color:var(--mut)}
+.seg .on{background:var(--ink);color:var(--bg)}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.row{display:grid;grid-template-columns:1fr 84px;gap:8px;margin-bottom:8px}
+select,input[type=search]{font:inherit;width:100%;padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select:focus,input:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+label.l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:block;margin:12px 0 6px;font-weight:600}
+.ring{position:relative;width:190px;height:190px;margin:auto}
+.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:12;stroke-linecap:round}
+.ring .tr{stroke:var(--line)}.ring .pr{stroke:url(#g);transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font:800 44px 'Bricolage Grotesque'}.ring small{color:var(--mut);font-size:12px}
+.sum{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.sum span{padding:5px 11px;border-radius:99px;font-size:12px;font-weight:600}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:26px 0 14px}
+.bar input{flex:1;min-width:180px}.bar select{width:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.c{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s;animation:up .5s both}
+.c::before{content:'';position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),color-mix(in srgb,var(--acc) 14%,transparent),transparent 60%);opacity:0;transition:.3s}
+.c:hover{transform:translateY(-3px);border-color:var(--acc)}.c:hover::before{opacity:1}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.c h3{font-size:16.5px;line-height:1.25;margin:6px 0 2px}
+.u{font:500 10.5px 'JetBrains Mono';letter-spacing:.06em;color:var(--mut)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:700}
+.ruler{position:relative;height:8px;border-radius:9px;background:var(--line);margin:18px 0 6px}
+.ruler i{position:absolute;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,var(--acc),var(--acc2));opacity:.85}
+.ruler u{position:absolute;top:-5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--card);border:4px solid var(--ink);box-shadow:0 2px 8px #0005;transition:left .9s cubic-bezier(.2,.8,.2,1)}
+.rl{display:flex;justify-content:space-between;font:500 10.5px 'JetBrains Mono';color:var(--mut)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--mut)}
+.meta span{background:var(--bg);padding:2px 8px;border-radius:8px}
+.tr3{display:inline-flex;gap:3px;vertical-align:middle}.tr3 s{width:14px;height:5px;border-radius:3px;background:var(--line)}.tr3 s.f{background:var(--acc2)}.tr3.w s.f{background:#F5A524}
+.star{position:absolute;top:10px;right:12px;background:none;border:0;font-size:18px;color:var(--mut);z-index:2}.star.on{color:#F5A524}
+.cmpk{position:absolute;top:12px;right:42px;z-index:2;accent-color:var(--acc);width:17px;height:17px}
+dialog{border:0;border-radius:26px;padding:0;max-width:720px;width:94vw;max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 40px 100px -20px #000a}
+dialog::backdrop{background:#070B1699;backdrop-filter:blur(6px)}
+.dl{padding:26px;overflow:auto;max-height:90vh}.x{float:right;border:1px solid var(--line);background:none;border-radius:50%;width:36px;height:36px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:16px 0}
+.facts div{background:var(--bg);border-radius:12px;padding:10px 12px}.facts small{display:block;font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.facts b{font:700 17px 'Bricolage Grotesque'}
+.note{font-size:12.5px;color:var(--mut);background:var(--bg);border-left:3px solid var(--line);border-radius:8px;padding:9px 12px;margin:10px 0}
+.note.w{border-color:#F5A524;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:11px;text-transform:uppercase;color:var(--mut);letter-spacing:.06em}td.best{color:var(--acc2);font-weight:700}
+.tray{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,150%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 20px;border-radius:99px;display:flex;gap:12px;align-items:center;z-index:40;transition:.35s;box-shadow:0 14px 40px -10px #000}
+.tray.s{transform:translate(-50%,0)}.tray .btn{background:var(--acc);color:#fff;padding:8px 18px}
+.wi{display:grid;gap:8px}.wi div{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--bg);border-radius:12px;padding:9px 12px;font-size:13px}
+h2.s{font-size:clamp(1.6rem,3.5vw,2.3rem);margin:70px 0 8px}.sub{color:var(--mut);max-width:640px;margin-bottom:18px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--mut);margin-top:8px;font-size:14px}
+footer{margin:80px 0 0;padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px;text-align:center}
+#res{display:none}.empty{text-align:center;padding:40px;color:var(--mut)}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}nav a{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{nav,.aurora,.tray,.bar,.hero,#inp{display:none!important}}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.uc{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;font-weight:600;font-size:13.5px;transition:.2s}
+.uc small{font:500 10.5px 'JetBrains Mono';color:var(--mut)}.uc:hover{transform:translateY(-2px);border-color:var(--acc)}
+.uc.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.uc.on small{color:inherit;opacity:.7}
+dialog[open]{animation:pop .45s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{opacity:0;transform:translateY(50px) scale(.95)}}
+.hd{margin:-26px -26px 18px;padding:26px 26px 20px;background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 30%,var(--card)),var(--card) 75%);border-bottom:1px solid var(--line)}
+.sec{animation:up .55s both;animation-delay:var(--d,0s);margin:20px 0}.sec h4{font:700 12px 'JetBrains Mono';letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bh{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bh i{display:block;height:100%;width:var(--w);border-radius:9px;background:var(--bc,linear-gradient(90deg,var(--acc),var(--acc2)));animation:gw 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,.2s)}@keyframes gw{from{width:0}}
+.br{display:grid;grid-template-columns:130px 1fr 78px;gap:10px;align-items:center;margin:8px 0;font-size:12.5px}.br b{text-align:right;font:600 12px 'JetBrains Mono'}.br.me span{color:var(--acc);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.two{grid-template-columns:1fr}.br{grid-template-columns:96px 1fr 66px}}
+.mini{position:relative;width:120px;height:120px;margin:auto}.mini svg{transform:rotate(-90deg)}.mini circle{fill:none;stroke-width:10;stroke-linecap:round}.mini .t{stroke:var(--line)}.mini .p{stroke:var(--acc2);stroke-dasharray:314;stroke-dashoffset:var(--o);animation:rg 1.3s cubic-bezier(.2,.8,.2,1) both}@keyframes rg{from{stroke-dashoffset:314}}
+.mini div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:800 26px 'Bricolage Grotesque'}.mini small{font:500 10px Inter;color:var(--mut)}
+.chip{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin:0 6px 6px 0;font-size:12.5px}
+.draw{stroke-dasharray:600;animation:dr 1.6s ease both .3s}@keyframes dr{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.sim{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--bg);border-radius:12px;margin-bottom:6px;cursor:pointer;font-size:13px;transition:.2s}.sim:hover{transform:translateX(4px);background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+.abt{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}.av{width:74px;height:74px;border-radius:50%;display:grid;place-content:center;font:800 28px 'Bricolage Grotesque';color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.abt p{margin-bottom:12px;color:var(--mut)}.abt p b,.abt a{color:var(--ink)}.abt a{text-decoration-color:var(--acc)}@media(max-width:640px){.abt{grid-template-columns:1fr}}
+
+.src-badge{display:inline-flex;font:500 9.5px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.03em;padding:2px 8px;border-radius:99px;text-decoration:none;border:1px solid var(--line);color:var(--mut)}
+.src-official{background:color-mix(in srgb,var(--acc2) 14%,transparent);color:var(--acc2);border-color:color-mix(in srgb,var(--acc2) 40%,transparent)}.src-derived{color:#D97706}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.col{background:var(--bg);border-radius:16px;padding:14px;border-top:4px solid var(--t)}.col h4{margin-bottom:6px}.mi{display:flex;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}.mi:last-child{border:0}.mi:hover{color:var(--acc)}
+.sch{background:var(--bg);border-radius:16px;padding:14px 16px;margin-bottom:10px}.sch b{display:block}.sch p{font-size:13px;color:var(--mut);margin-top:4px}.sch a{color:var(--acc);font-weight:600;font-size:13px}
+.pf{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;transition:.2s;border-left:5px solid var(--cc)}.pf:hover,.pf.on{transform:translateY(-3px);border-color:var(--acc)}.pf small{display:block;color:var(--mut);font-size:12px}
+.ok{background:color-mix(in srgb,var(--acc2) 14%,var(--bg));border-left-color:var(--acc2)!important}
+
+.zr{position:relative;margin:20px 0 8px}.zr.big{margin:54px 0 10px}
+.zt{display:flex;height:12px;border-radius:12px;overflow:hidden;position:relative;background:var(--line)}.zr.big .zt{height:22px}
+.zt i{position:absolute;top:0;bottom:0;transform-origin:left;animation:zg 1s cubic-bezier(.2,.8,.2,1) both}@keyframes zg{from{transform:scaleX(0)}}
+.pin{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--card);border:5px solid var(--ink);box-shadow:0 3px 10px #0006;animation:dp 1s .5s cubic-bezier(.3,1.6,.5,1) both;z-index:2}
+.pin::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--acc);animation:pl 2s infinite}
+.zr.big .pin{width:28px;height:28px;margin:-14px 0 0 -14px;border-width:6px}@keyframes dp{from{transform:translateY(-30px) scale(.3);opacity:0}}@keyframes pl{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.bub{position:absolute;top:-40px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:4px 11px;border-radius:10px;font:700 12px 'JetBrains Mono';white-space:nowrap;animation:up .6s .9s both}.bub::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.zl{display:flex;margin-top:8px;font:500 10px 'JetBrains Mono';color:var(--mut)}.zl span{overflow:hidden;white-space:nowrap;text-align:center;border-left:1px solid var(--line)}
+.vp{display:inline-block;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.01em}
+.v-high{background:#15803D;color:#fff}.v-try{background:#F59E0B;color:#422006}.v-low{background:#E5E7EB;color:#374151}[data-t=dark] .v-low{background:#374151;color:#E5E7EB}
+.pt{font:500 11px 'JetBrains Mono';color:var(--mut);margin-top:6px}
+.src{overflow:auto}.src table{min-width:620px;font-size:12.5px}.src td a{color:var(--acc)}
+.why{display:grid;gap:6px}.why div{background:var(--bg);border-radius:12px;padding:9px 12px;font-size:13px;border-left:4px solid var(--c)}
+</style></head><body>
+<div class="aurora"><i></i><i></i><i></i></div>
+<nav><b>Unifinder<span>Sg</span></b><a href="#tool">Explore</a><a href="#plan">Planner</a><a href="#schol">Scholarships</a><a href="#audit">Data audit</a><a href="#about">About</a><a href="#method">Method</a><button class="ghost" id="th" aria-label="Toggle theme">◐</button></nav>
+<header class="wrap hero"><h1>Know where you <em>actually stand</em> before you apply.</h1>
+<p>Type your grades. See your score against every published NUS, NTU and SMU grade profile, with every number traced to its source and audited for contradictions.</p>
+<button class="btn p" onclick="demo()">Try a sample profile →</button> <button class="btn" style="background:none;color:var(--ink);border:1px solid var(--line)" onclick="go('#tool')">Enter my grades</button>
+<div class="stats"><div><b id="n1">84</b>programmes</div><div><b>3</b>universities</div><div><b id="n2">0</b>live data flags</div><div><b>0</b>"chance %" claims</div></div></header>
+<main class="wrap" id="tool"><div class="grid2"><div class="card" id="inp">
+<div class="seg" id="seg"><button class="on" data-m="al">A-Level</button><button data-m="ib">IB Diploma</button></div><div id="form"></div></div>
+<div class="card"><div class="ring"><svg width="190" height="190" viewBox="0 0 190 190"><defs><linearGradient id="g"><stop offset="0" stop-color="#5B5BF0"/><stop offset="1" stop-color="#00C2A8"/></linearGradient></defs><circle class="tr" cx="95" cy="95" r="82"/><circle class="pr" id="pr" cx="95" cy="95" r="82" stroke-dasharray="515" stroke-dashoffset="515"/></svg><div><b id="sc">—</b><small id="sl">Your score</small></div></div>
+<div class="sum" id="sum"></div><p class="note" id="how" style="margin-top:14px">Enter 3 H2 grades and GP to begin.</p></div></div>
+<div id="res"><div class="bar"><div class="chips" id="chips"></div><input type="search" id="q" placeholder="Search courses or careers…  (press /)"><select id="fc"><option value="">All fields</option></select><select id="fs"><option value="0">Any salary</option><option value="4000">S$4,000+</option><option value="5000">S$5,000+</option><option value="6000">S$6,000+</option></select><select id="fe"><option value="0">Any employment</option><option value="90">90%+</option><option value="95">95%+</option></select><select id="so"><option value="c">Closest to my score</option><option value="h">Highest reference first</option><option value="s">Highest salary</option><option value="e">Highest employment</option></select><button class="ghost" id="ff">★ Shortlist <span id="fn">0</span></button><button class="ghost" onclick="csv()">⬇ CSV</button><button class="ghost" onclick="share()">🔗 Share</button></div>
+<div class="card" style="margin-bottom:14px"><h3>🎚 Smartest grade to improve</h3><p class="u" style="margin:2px 0 10px">WHAT-IF · ONE GRADE UP, COMPUTED WITH THE SAME FORMULA</p><div class="wi" id="wi"></div></div>
+<div class="card" style="margin-bottom:14px"><h3>🎯 Your shortlist strategy</h3><p class="u" style="margin:2px 0 12px">DREAM / TARGET / SAFER · BASED ONLY ON HISTORICAL POSITION · NOT ADMISSION PREDICTIONS</p><div class="cols3" id="strat"></div></div>
+<div class="u" id="cnt" style="margin-bottom:10px"></div><div class="cards" id="cards"></div></div></main>
+<section class="wrap" id="dash"><h2 class="s">My dashboard</h2><p class="sub">Favourites and comparison history stay in this browser only. No account, nothing sent anywhere.</p><div class="two"><div class="card"><h3>★ Favourites</h3><div id="dfav" style="margin-top:8px"></div></div><div class="card"><h3>⇄ Recent comparisons</h3><div id="dhist" style="margin-top:8px"></div><button class="ghost" style="margin-top:12px" onclick="clearDash()">Clear dashboard data</button></div></div>
+<label style="display:flex;gap:8px;align-items:center;margin-top:14px;font-size:13px;color:var(--mut)"><input type="checkbox" id="rem"> Remember my grades on this device (off by default, stored only in this browser)</label></section>
+<section class="wrap" id="plan"><h2 class="s">Still picking subjects? (J1 planner)</h2><p class="sub">Choose a field to see which H2 subjects matter and how demanding its tracked courses are.</p><div class="tabs" id="pf"></div><div class="card" id="pr2" style="display:none"></div></section>
+<section class="wrap" id="schol"><h2 class="s">Scholarship finder</h2><p class="sub">Sourced from NUS, NTU, SMU and MOE pages. Amounts and deadlines change yearly, so confirm on the linked page.</p><div class="bar" style="margin-top:0"><select id="sU"><option value="">Any university</option><option>NUS</option><option>NTU</option><option>SMU</option></select><select id="sC"><option value="">Any citizenship</option><option value="SC">Singapore Citizen</option><option value="PR">Permanent Resident</option><option value="ASEAN">ASEAN national</option><option value="International">International</option></select><select id="sB"><option value="">Any bond</option><option value="no">No bond</option><option value="varies">Depends</option></select></div><div id="sl2"></div></section>
+<section class="wrap" id="about"><h2 class="s">About UnifinderSg</h2><div class="card abt"><div class="av">SR</div><div><p>UnifinderSg is built by <b>Siddharth Rai</b>, currently completing National Service and set to join <b>NTU Computer Science in 2028</b>. I built it because checking where my grades sat at NUS, NTU and SMU meant cross-referencing three separate university PDFs by hand. I wanted a tool that did that properly, with real published data instead of rough guesses.</p><p>I built it working with <b>Claude AI</b>, and it started more from curiosity than anything else. I had never worked with a real, messy dataset before. Working out how Rank Points are calculated, how to structure 84 programmes of published data without cutting corners, and how to make something feel trustworthy rather than just functional became its own small obsession over a lot of weekends. I asked a lot of "wait, why does it work that way" questions along the way. It was closer to learning to build something properly with a patient collaborator than commissioning a finished product.</p><p>That is why accuracy matters to me more than how it looks. I have caught and corrected real errors in this data by re-checking it against official sources, and the live audit below exists so you can see problems for yourself rather than take my word for it.</p><p>UnifinderSg is <b>not affiliated with, endorsed by, or officially connected to</b> NUS, NTU, SMU, MOE or SEAB. It sits on top of data those institutions already publish, and every course links to its source so you can double-check.</p><p>Found something wrong, or just want to say hi? Email <a href="mailto:siddharth.rai.learning02@gmail.com">siddharth.rai.learning02@gmail.com</a>, or fill in this <a target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSeHTn3m7wVBDG9e0SWiDRmaiWEOv7RiP51r0hS8M885VCdwfw/viewform?usp=preview">quick feedback form</a>. I read every response.</p></div></div></section>
+<section class="wrap" id="audit"><h2 class="s">Data audit, run live in your browser</h2><p class="sub">Most tools ask you to trust them. UnifinderSg re-checks the dataset every time you load the page and shows what it finds, including its own problems.</p><div class="g3" id="aud"></div></section>
+<section class="wrap" id="method"><h2 class="s">Method, and what we refuse to claim</h2><div class="g3"><div class="card"><h3>Score</h3><p class="sub">Best 3 H2 + GP (max 70). A 4th H2 (counted as H1), an H1 and Mother Tongue are used only if they raise the result, rebased to /70.</p></div><div class="card"><h3>Position, not probability</h3><p class="sub">We compare your score with two published points per course, the 10th and 90th percentile grade profile. We never interpolate a percentile or output a chance.</p></div><div class="card"><h3>Provenance</h3><p class="sub">Every course carries a confidence meter: link precision, flags and cross-field checks. Unverified means unverified, shown plainly.</p></div></div>
+<h2 class="s" style="font-size:1.5rem;margin-top:44px">Every source we use</h2><p class="sub">Nothing on this site comes from an unnamed source. This table is generated from the same registry that powers the badges on each course.</p><div class="card src"><table><thead><tr><th>Data on the site</th><th>Source</th><th>Period</th><th>Type</th><th>Last checked</th></tr></thead><tbody id="srct"></tbody></table></div>
+<div class="g3" style="margin-top:14px"><div class="card"><h3>What we calculate ourselves</h3><p class="sub">Rank Points from each grade string, using MOE's point table. The IB-total to RP conversion (approximate). Dream / Target / Safer and the three recommendation tiers. Field, university and overall salary averages. All are labelled derived and use one formula each.</p></div><div class="card"><h3>What we wrote ourselves</h3><p class="sub">Programme summaries, career pathways and employer-sector examples are UnifinderSg's own synthesis for orientation. They are not official university text.</p></div><div class="card"><h3>What is not yet re-verified</h3><p class="sub">Only the SMU salary corrections listed in the audit were re-checked against 2025 releases. Intake, employment rates, and the other salary figures are carried over and not individually re-verified. Always confirm on the university page.</p></div></div>
+<div style="margin-top:20px"><details><summary>How are "Highly recommended / Worth trying / Unlikely" decided?</summary><p>By a fixed rule on historical grades only. Highly recommended: your score is at least 2 RP above the published 10th-percentile reference and no subject gap is detected. Worth trying: within 2 RP below it, just above it, or a subject gap is detected. Unlikely on grades alone: more than 2 RP below. It is not a probability, and about 10% of admitted students sit below the 10th percentile, so "unlikely" never means impossible.</p></details><details><summary>Is a "within range" result a guarantee?</summary><p>No. The 10th percentile is not a cut-off: about 10% of admitted students sat below it, and interviews, portfolios and competition decide outcomes.</p></details><details><summary>Why is RP "derived"?</summary><p>Universities publish grade strings such as AAA/A, not 70-point figures. We convert them with MOE's point table. That conversion is ours, so it is labelled derived.</p></details><details><summary>IB conversion?</summary><p>IB totals are mapped to an approximate RP band for comparison only. It is not an official equivalence.</p></details><details><summary>Does UnifinderSg claim to be official?</summary><p>No. It is independent and not affiliated with NUS, NTU, SMU, MOE or SEAB. Always confirm on the university page.</p></details><details><summary>How were corrections made?</summary><p>Figures were re-checked against official releases. Each correction is listed in the audit section with its source and date.</p></details><details><summary>Is my data stored?</summary><p>No server exists. Shortlist and theme use local storage on your device only. Share links hold your grades inside the URL itself.</p></details></div></section>
+<footer>UnifinderSg is an independent project, not affiliated with NUS, NTU, SMU, MOE or SEAB. Historical comparison for exploration, not admission prediction. Always confirm on each university's official page.</footer>
+<div class="tray" id="tray"><span id="tn"></span><button class="ghost" style="color:var(--bg);border-color:#fff4" onclick="cmp.clear();ui()">Clear</button><button class="btn" onclick="openCmp()">Compare →</button></div>
+<dialog id="dg"><div class="dl" id="dd"></div></dialog>
+<script>// Subject lists and grade-point tables — A-Level H2/H1 and IB subject groups, plus the
+// same-category prerequisite keyword heuristic (see logic/prerequisites.js for how it's used).
+
+const H2P={A:20,B:17.5,C:15,D:12.5,E:10,S:5,U:0};
+
+const H1P={A:10,B:8.75,C:7.5,D:6.25,E:5,U:0};
+
+// ═══════════════════════════════
+// OFFICIAL SEAB SUBJECT LISTS (2026 syllabus, school candidates)
+// Source: seab.gov.sg/gce-a-level/a-level-syllabuses-examined-for-school-candidates-2026
+// ═══════════════════════════════
+const H2_SUBJECTS=[
+  'Art','Biology','Chemistry','Chinese Language and Literature','China Studies in English','China Studies in Chinese',
+  'Computing','Economics','English Language and Linguistics','Further Mathematics','Geography','History',
+  'Knowledge and Inquiry','Literature in English','Malay Language and Literature','Management of Business',
+  'Mathematics','Music','Physics','Principles of Accounting','Tamil Language and Literature',
+  'Theatre Studies and Drama','Translation (Chinese)',
+  'French','German','Japanese','Spanish',
+].sort();
+
+const H1_CONTRASTING_SUBJECTS=[
+  'Art','Economics','French','General Paper','Geography','German','History','Japanese',
+  'Literature in English','Mathematics','Physics',
+].sort();
+
+const MTL_SUBJECTS=[
+  'Chinese Language (H1)','Malay Language (H1)','Tamil Language (H1)','Bengali (H1)','Gujarati (H1)',
+  'Hindi (H1)','Panjabi (H1)','Urdu (H1)','Chinese B','Malay B','Tamil B',
+  'Chinese Language and Literature (H2)','Malay Language and Literature (H2)','Tamil Language and Literature (H2)',
+];
+
+// H3 subjects — do NOT contribute to RP70 (confirmed: MOE/SEAB do not award RP points for H3).
+// H3 is used for scholarship consideration and some course-specific tie-breaking only.
+const H3_SUBJECTS=[
+  'Art','Biology','Chemistry','Chinese Language and Literature','Economics','Geography','History',
+  'Literature in English','Malay Language and Literature','Mathematics','Music','Physics',
+  'Tamil Language and Literature',
+].sort();
+
+// ═══════════════════════════════
+// OFFICIAL IB DIPLOMA SUBJECT LIST — grouped by IB's own 6 subject groups.
+// Available at both HL and SL unless the IB restricts otherwise (noted where relevant).
+// Source: IB Diploma Programme subject groups (ibo.org), 2026 curriculum.
+// ═══════════════════════════════
+const IB_SUBJECT_GROUPS=[
+  {group:'Group 1 — Studies in Language & Literature',subjects:[
+    'English A: Language and Literature','English A: Literature','Chinese A: Language and Literature',
+    'Chinese A: Literature','Malay A: Language and Literature','Literature and Performance (SL only)',
+  ]},
+  {group:'Group 2 — Language Acquisition',subjects:[
+    'English B','Chinese B','Malay B','French B','Spanish B','German B','Japanese B',
+    'French Ab Initio (SL only)','Spanish Ab Initio (SL only)','Mandarin Ab Initio (SL only)',
+    'Classical Greek','Latin',
+  ]},
+  {group:'Group 3 — Individuals & Societies',subjects:[
+    'Business Management','Economics','Geography','History','Psychology','Global Politics',
+    'Philosophy','Environmental Systems and Societies (SL only)','Information Technology in a Global Society',
+  ]},
+  {group:'Group 4 — Sciences',subjects:[
+    'Biology','Chemistry','Physics','Computer Science','Design Technology',
+    'Sports, Exercise and Health Science','Environmental Systems and Societies (SL only)',
+  ]},
+  {group:'Group 5 — Mathematics',subjects:[
+    'Mathematics: Analysis and Approaches','Mathematics: Applications and Interpretation',
+  ]},
+  {group:'Group 6 — The Arts (or a 2nd Group 3/4 subject instead)',subjects:[
+    'Visual Arts','Music','Theatre','Dance','Film','Literature and Performance (SL only)',
+  ]},
+];
+
+const IB_SUBJECTS_FLAT=IB_SUBJECT_GROUPS.flatMap(g=>g.subjects);
+
+// Keyword-based subject requirement checks per category (lightweight heuristic)
+// ═══════════════════════════════
+// PREREQUISITE ENGINE (3.2)
+// UnifinderSg does not have verified, official, per-course prerequisite data — what exists is a
+// same-category keyword heuristic (does the student's subject list contain "math", "chem",
+// etc.) covering 4 of 9 course categories. Previous versions rendered this as a confident
+// "Prerequisites met" checkmark, which overstated what was actually being checked.
+// This version is explicit about that limit: it never returns "required" (we have no official
+// source for a hard requirement on any specific course), only "recommended" guidance with a
+// stated confidence level, or "unconfirmed" for the 5 categories with no heuristic at all.
+// ═══════════════════════════════
+const SUBJ_REQ={
+  comp:{keywords:['math'],label:'H2 Mathematics'},
+  eng:{keywords:['math','physic'],label:'H2 Mathematics + Physics'},
+  med:{keywords:['biology','chemistry'],label:'H2 Biology + Chemistry'},
+  sci:{keywords:['math','chemistry','physic','biology'],label:'A science/maths H2 subject',any:true},
+};
+
+// ═══════════════════════════════
+// J1 SUBJECT PLANNING MODE
+// Uses the same CATS + DB data as the calculator — no separate/invented dataset.
+// ═══════════════════════════════
+const PLAN_FIELDS=[
+  {cat:'comp',label:'Computing & IT',sub:'CS, Data Science, InfoSec…',must:['H2 Mathematics'],rec:['H2 Physics or Further Maths (helps but not required)']},
+  {cat:'eng',label:'Engineering',sub:'Mechanical, Civil, EEE, Aerospace…',must:['H2 Mathematics','H2 Physics'],rec:['H2 Chemistry for Chemical/Materials Eng']},
+  {cat:'med',label:'Medicine & Health',sub:'Medicine, Dentistry, Pharmacy, Nursing…',must:['H2 Biology','H2 Chemistry'],rec:['H2 Mathematics recommended by most schools']},
+  {cat:'biz',label:'Business & Finance',sub:'Business, Accountancy, Economics…',must:[],rec:['H2 Mathematics strongly preferred for Analytics/Econ tracks']},
+  {cat:'law',label:'Law',sub:'LLB, Computing & Law…',must:[],rec:['No hard subject requirement — strong GP/essay subjects help the interview']},
+  {cat:'sci',label:'Science',sub:'Data Science, Chemistry, Physics, Maths…',must:[],rec:['At least one of H2 Maths/Physics/Chemistry/Biology depending on course']},
+  {cat:'arts',label:'Arts & Design',sub:'Architecture, Industrial Design, ADM…',must:[],rec:['Portfolio matters more than subject choice for most Arts courses']},
+  {cat:'soc',label:'Social Sciences & Humanities',sub:'Psychology, Economics, Communication…',must:[],rec:['H2 Maths helps for Economics-heavy tracks']},
+];
+
+ // MTL grade isn't slider-adjustable yet — held fixed at the entered grade (3.1 fix) so the projected score matches the main calculator instead of silently dropping it.
+const AL_GRADE_ORDER=['U','E','D','C','B','A'];
+
+ // index 0..5, higher = better
+const IB_GRADE_ORDER=[1,2,3,4,5,6,7];
+
+
+// The course database — 84 NUS/NTU/SMU undergraduate programmes with sourced IGP, salary,
+// employment and QS figures. See README.md for how to verify or update an entry.
+
+const DB=[{u:'NUS',cat:'law',n:'Law',officialUrl:'https://law.nus.edu.sg/',urlPrecision:'exact-programme-page',g10:'AAA/A',g90:'AAA/A',rp:70,in:252,qs:'#11',qsN:11,sal:5800,emp:96,
+ desc:'Ranked #11 globally in Law (QS 2026). The LLB at NUS covers Singapore, Commonwealth and international law across 4 years. Known for rigorous mooting, strong Bar and firm placement.',
+ igpNote:'Interview required. Essentially all admitted students scored AAA/A.',
+ employerTypes:['Law firms (various practice areas)','Government legal service','In-house legal departments (banks, corporations)'],
+ careers:['Advocate & Solicitor','Corporate lawyer','Public prosecutor','In-house counsel','Legal academic'],
+ dur:'4 years',award:'LLB (Hons)'},
+{u:'NUS',cat:'med',n:'Medicine (MBBS)',officialUrl:'https://medicine.nus.edu.sg/prospective-students/bachelor-of-medicine-and-bachelor-of-surgery-mbbs/',urlPrecision:'exact-programme-page',g10:'AAA/A',g90:'AAA/A',rp:70,in:286,qs:'#22',qsN:22,sal:6500,emp:100,
+ desc:'Yong Loo Lin School of Medicine, ranked #22 globally (QS 2026). 5-year programme with early clinical years at NUH, SGH and affiliated hospitals. One of only two medical schools in Singapore.',
+ igpNote:'Interview + BMAT/pre-admission assessment required.',
+ employerTypes:['Public healthcare institutions (hospitals, polyclinics)','Private healthcare providers','Government health agencies','Pharmaceutical & healthcare companies'],
+ careers:['Medical officer','Specialist/Consultant','Surgeon','Public health physician','Physician-scientist'],
+ dur:'5 years',award:'MBBS'},
+{u:'NUS',cat:'med',n:'Dentistry',officialUrl:'https://www.dentistry.nus.edu.sg/',urlPrecision:'exact-programme-page',g10:'AAA/A',g90:'AAA/A',rp:70,in:80,qs:'#19',qsN:19,sal:4550,emp:100,
+ desc:'The only dental school in Singapore, ranked #19 globally (QS 2026). 5-year programme at NUS Faculty of Dentistry with clinical training at NDCS.',
+ igpNote:'Interview required.',
+ employerTypes:['Public healthcare institutions (hospitals, polyclinics)','Private healthcare providers','Government health agencies','Pharmaceutical & healthcare companies'],
+ careers:['Dentist (private/public)','Specialist (orthodontics/oral surgery)','Dental researcher','Dental lecturer'],
+ dur:'5 years',award:'BDS'},
+{u:'NUS',cat:'med',n:'Nursing',officialUrl:'https://medicine.nus.edu.sg/nursing/',urlPrecision:'exact-programme-page',g10:'CCD/C',g90:'ABB/B',rp:50,in:343,qs:'#8',qsN:8,sal:4200,emp:96,
+ desc:'Alice Lee Centre for Nursing Studies, ranked #8 globally in Nursing (QS 2026). 3-year programme covering acute, community and specialist nursing with clinical placements at NUHS hospitals.',
+ igpNote:'Interview required.',
+ employerTypes:['Public healthcare institutions (hospitals, polyclinics)','Private healthcare providers','Government health agencies','Pharmaceutical & healthcare companies'],
+ careers:['Staff nurse','Nurse clinician','Nurse educator','Community nurse','Advanced practice nurse'],
+ dur:'3 years',award:'BN'},
+{u:'NUS',cat:'med',n:'Pharmacy',officialUrl:'https://pharmacy.nus.edu.sg/study/undergraduate/bachelor-of-pharmacy/',urlPrecision:'exact-programme-page',g10:'AAA/C',g90:'AAA/A',rp:67.5,in:193,qs:'#8',qsN:8,sal:4475,emp:97,
+ desc:'NUS Pharmacy ranked #8 globally (QS 2026). 4-year programme covering pharmaceutical sciences, pharmacokinetics, and clinical pharmacy.',
+ igpNote:'Interview required. H2 Chemistry and Biology strongly recommended.',
+ employerTypes:['Public healthcare institutions (hospitals, polyclinics)','Private healthcare providers','Government health agencies','Pharmaceutical & healthcare companies'],
+ careers:['Clinical pharmacist','Hospital pharmacist','Pharmaceutical R&D','Drug regulatory affairs'],
+ dur:'4 years',award:'B.Pharm (Hons)'},
+{u:'NUS',cat:'med',n:'Pharmaceutical Science',officialUrl:'https://pharmacy.nus.edu.sg/study/undergraduate/bachelor-of-science-pharmaceutical-science/',urlPrecision:'exact-programme-page',g10:'AAA/A',g90:'AAA/A',rp:70,in:65,qs:'#8',qsN:8,sal:4500,emp:95,
+ desc:'Research-intensive pharmaceutical sciences programme focused on drug discovery, formulation and translational research. Distinct from the clinical Pharmacy programme.',
+ igpNote:'H2 Chemistry and Biology strongly recommended.',
+ employerTypes:['Public healthcare institutions (hospitals, polyclinics)','Private healthcare providers','Government health agencies','Pharmaceutical & healthcare companies'],
+ careers:['Drug researcher','Formulation scientist','Regulatory affairs officer','Academic researcher'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NUS',cat:'comp',n:'Computer Science',officialUrl:'https://www.comp.nus.edu.sg/programmes/ug/cs/',urlPrecision:'exact-programme-page',g10:'AAA/A',g90:'AAA/A',rp:70,in:893,qs:'#4',qsN:4,sal:6400,emp:91,
+ desc:'School of Computing, ranked #4 globally in CS & IS (QS 2026). Specialisations in AI, algorithms, security, software engineering and systems.',
+ igpNote:'H2 Mathematics strongly recommended.',
+ employerTypes:['Technology companies (software, cloud, e-commerce)','Financial institutions (technology & analytics roles)','Government technology agencies','Consulting firms (technology practice)','Startups'],
+ careers:['Software engineer','ML/AI engineer','Quantitative developer','Data scientist','Startup founder'],
+ dur:'4 years',award:'B.Comp (Hons)'},
+{u:'NUS',cat:'comp',n:'Business Analytics',officialUrl:'https://www.comp.nus.edu.sg/programmes/ug/ba/',urlPrecision:'exact-programme-page',g10:'AAA/A',g90:'AAA/A',rp:70,in:274,qs:'#4',qsN:4,sal:5700,emp:93,
+ desc:'SoC programme combining data engineering, machine learning and business strategy. One of the most consistently employable NUS programmes.',
+ igpNote:'H2 Mathematics essential.',
+ employerTypes:['Technology companies (software, cloud, e-commerce)','Financial institutions (technology & analytics roles)','Government technology agencies','Consulting firms (technology practice)','Startups'],
+ careers:['Business analyst','Data engineer','Analytics consultant','Product analyst','Data scientist'],
+ dur:'4 years',award:'B.Comp (Hons)'},
+{u:'NUS',cat:'comp',n:'Business AI Systems',officialUrl:'https://www.comp.nus.edu.sg/programmes/ug/bais/',urlPrecision:'exact-programme-page',g10:'AAA/B',g90:'AAA/A',rp:68.75,in:93,qs:'#4',qsN:4,sal:6000,emp:93,
+ desc:'NEW from AY2025/26. Focuses on AI-driven business systems — LLMs, intelligent automation, and enterprise AI. Joint SoC/NBS programme.',
+ igpNote:'New course — limited historical IGP data.',
+ employerTypes:['Technology companies (software, cloud, e-commerce)','Financial institutions (technology & analytics roles)','Government technology agencies','Consulting firms (technology practice)','Startups'],
+ careers:['AI systems engineer','AI product manager','Enterprise AI consultant','ML engineer'],
+ dur:'4 years',award:'B.Comp / BBA (Hons)'},
+{u:'NUS',cat:'comp',n:'Information Security',officialUrl:'https://www.comp.nus.edu.sg/programmes/ug/isc/',urlPrecision:'exact-programme-page',g10:'AAA/B',g90:'AAA/A',rp:68.75,in:47,qs:'#4',qsN:4,sal:6000,emp:88,
+ desc:'Specialist cybersecurity degree at SoC. Covers cryptography, network security, digital forensics and malware analysis.',
+ igpNote:'',
+ employerTypes:['Technology companies (software, cloud, e-commerce)','Financial institutions (technology & analytics roles)','Government technology agencies','Consulting firms (technology practice)','Startups'],
+ careers:['Cybersecurity analyst','Penetration tester','Security architect','Digital forensics analyst'],
+ dur:'4 years',award:'B.Comp (Hons)'},
+{u:'NUS',cat:'comp',n:'Computer Engineering',officialUrl:'https://ceg.nus.edu.sg/',urlPrecision:'exact-programme-page',g10:'AAA/A',g90:'AAA/A',rp:70,in:203,qs:'#4',qsN:4,sal:5600,emp:91,
+ desc:'Joint SoC / College of Design & Engineering programme bridging hardware and software. NUS Engineering ranked #8 globally (QS 2026).',
+ igpNote:'H2 Mathematics + Physics recommended.',
+ employerTypes:['Technology companies (software, cloud, e-commerce)','Financial institutions (technology & analytics roles)','Government technology agencies','Consulting firms (technology practice)','Startups'],
+ careers:['Hardware engineer','Embedded systems developer','Network engineer','Semiconductor engineer'],
+ dur:'4 years',award:'BEng (Hons)'},
+{u:'NUS',cat:'biz',n:'Business Administration',officialUrl:'https://bba.nus.edu.sg/academic-programmes/bba-programme/introduction/',urlPrecision:'exact-programme-page',g10:'AAA/C',g90:'AAA/A',rp:67.5,in:914,qs:'#8',qsN:8,sal:6000,emp:92,
+ desc:'NUS Business School ranked #8 globally (QS 2026). Double majors available in Finance, Marketing, Analytics. Mandatory overseas exposure (NOC).',
+ igpNote:'Interview required.',
+ employerTypes:['Banks and financial institutions','Management consulting firms','Multinational corporations (various sectors)','Government economic agencies'],
+ careers:['Investment banker','Management consultant','Brand manager','Finance analyst','Entrepreneur'],
+ dur:'4 years',award:'BBA (Hons)'},
+{u:'NUS',cat:'sci',n:'Data Science & Economics',officialUrl:'https://www.stat.nus.edu.sg/prospective-students/undergraduate-programme/data-science-and-economics/',urlPrecision:'exact-programme-page',g10:'AAA/A',g90:'AAA/A',rp:70,in:103,qs:'Top 10',qsN:10,sal:5500,emp:94,
+ desc:'Rigorous interdisciplinary programme blending econometrics, machine learning and statistics.',
+ igpNote:'H2 Mathematics essential.',
+ employerTypes:['Research institutions (A*STAR and affiliated centres)','Pharmaceutical & biotechnology companies','Government science & technology agencies','Universities (postgraduate/academic pathway)'],
+ careers:['Data scientist','Quantitative economist','Policy analyst','Financial analyst'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NUS',cat:'sci',n:'Environmental Studies',officialUrl:'https://chs.nus.edu.sg/programmes/bes/',urlPrecision:'exact-programme-page',g10:'AAA/B',g90:'AAA/A',rp:68.75,in:45,qs:'Top 30',qsN:30,sal:4200,emp:90,
+ desc:'Interdisciplinary programme covering environmental science, policy, and social dimensions of sustainability.',
+ igpNote:'',
+ employerTypes:['Research institutions (A*STAR and affiliated centres)','Pharmaceutical & biotechnology companies','Government science & technology agencies','Universities (postgraduate/academic pathway)'],
+ careers:['Environmental consultant','Sustainability analyst','Policy officer','ESG researcher'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NUS',cat:'sci',n:'Food Science & Technology',officialUrl:'https://www.fst.nus.edu.sg/',urlPrecision:'exact-programme-page',g10:'AAA/C',g90:'AAA/A',rp:67.5,in:45,qs:'Top 50',qsN:50,sal:4000,emp:91,
+ desc:'Combines food chemistry, microbiology, engineering and nutrition. Connects to A*STAR SIFBI and industry partners.',
+ igpNote:'H2 Biology and Chemistry recommended.',
+ employerTypes:['Research institutions (A*STAR and affiliated centres)','Pharmaceutical & biotechnology companies','Government science & technology agencies','Universities (postgraduate/academic pathway)'],
+ careers:['Food scientist','Product development scientist','Food safety officer','Foodtech researcher'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NUS',cat:'soc',n:'Humanities & Sciences',officialUrl:'https://chs.nus.edu.sg/programmes/#prog-majors',urlPrecision:'faculty-umbrella-page',g10:'ABB/C',g90:'AAA/A',rp:62.5,in:1976,qs:'Top 10',qsN:10,sal:4200,emp:89,
+ desc:'Broad interdisciplinary framework covering economics, social sciences, life sciences, data science and humanities. Students declare a primary major after Year 1.',
+ igpNote:'Entry is to the broad CHS programme — specific major matters more for careers.',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Varies by declared major — Economics, Life Sciences, Psychology, Sociology, etc.'],
+ dur:'4 years',award:'BSc / BA (Hons)'},
+{u:'NUS',cat:'soc',n:'Philosophy, Politics & Economics',officialUrl:'https://fass.nus.edu.sg/ppe/',urlPrecision:'exact-programme-page',g10:'AAA/A',g90:'AAA/A',rp:70,in:43,qs:'Top 10',qsN:10,sal:5000,emp:91,
+ desc:'NUS PPE is modelled on Oxford\'s famous programme. Rigorous across all three disciplines. Interview-based admissions.',
+ igpNote:'Interview required.',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Policy analyst','Civil servant','Diplomat','Management consultant'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NUS',cat:'eng',n:'Engineering (various)',officialUrl:'https://cde.nus.edu.sg/undergraduate/programmes',urlPrecision:'exact-programme-page',g10:'BBB/C',g90:'AAA/A',rp:60,in:1259,qs:'#8',qsN:8,sal:4900,emp:88,
+ desc:'NUS College of Design & Engineering covers Civil, Mechanical, Chemical, Industrial & Systems, Materials and Electrical Engineering. Ranked #8 globally (QS 2026).',
+ igpNote:'H2 Mathematics + Physics required for most disciplines.',
+ employerTypes:['Engineering & manufacturing firms','Government agencies (infrastructure, defence, statutory boards)','Consulting engineering firms','Semiconductor & electronics companies'],
+ careers:['Process engineer','Civil/structural engineer','Mechanical engineer','Chemical engineer'],
+ dur:'4 years',award:'BEng (Hons)'},
+{u:'NUS',cat:'arts',n:'Architecture',officialUrl:'https://cde.nus.edu.sg/arch/programmes/bachelor-of-arts-in-architecture/',urlPrecision:'exact-programme-page',g10:'CCC/C',g90:'AAB/B',rp:52.5,in:165,qs:'Top 30',qsN:30,sal:4600,emp:100,
+ desc:'4+2 year programme leading to B.Arch + M.Arch. Strong studio culture and international exchange.',
+ igpNote:'Interview + portfolio required.',
+ employerTypes:['Design & architecture practices','Government planning & built-environment agencies','Property development firms','Creative/media studios'],
+ careers:['Architect','Urban designer','Interior designer','Project developer'],
+ dur:'4+2 years',award:'B.Arch + M.Arch'},
+{u:'NUS',cat:'arts',n:'Industrial Design',officialUrl:'https://cde.nus.edu.sg/did/',urlPrecision:'exact-programme-page',g10:'BBC/B',g90:'AAA/A',rp:58.75,in:43,qs:'Top 50',qsN:50,sal:3500,emp:88,
+ desc:'Product and industrial design programme emphasising human-centred design and sustainability. Portfolio-based admissions.',
+ igpNote:'Interview + portfolio required.',
+ employerTypes:['Design & architecture practices','Government planning & built-environment agencies','Property development firms','Creative/media studios'],
+ careers:['Industrial designer','UX designer','Product manager','Design consultant'],
+ dur:'4 years',award:'BID (Hons)'},
+{u:'NUS',cat:'eng',n:'Landscape Architecture',officialUrl:'https://cde.nus.edu.sg/arch/programmes/bachelor-of-arts-in-architecture/',urlPrecision:'exact-programme-page',g10:'CCC/B',g90:'AAB/C',rp:53.75,in:47,qs:'Top 50',qsN:50,sal:3800,emp:89,
+ desc:'Interdisciplinary programme covering landscape planning, ecology and urban design. Strong demand at NParks and planning consultancies.',
+ igpNote:'Interview + portfolio required.',
+ employerTypes:['Engineering & manufacturing firms','Government agencies (infrastructure, defence, statutory boards)','Consulting engineering firms','Semiconductor & electronics companies'],
+ careers:['Landscape architect','Urban planner','Environmental planner'],
+ dur:'4 years',award:'BLA (Hons)'},
+{u:'NTU',cat:'med',n:'Medicine (LKCMedicine)',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/lee-kong-chian-school-of-medicine',urlPrecision:'school-level-page',g10:'AAA/A',g90:'AAA/A',rp:70,in:189,qs:'Top 50',qsN:50,sal:6500,emp:100,
+ desc:'Lee Kong Chian School of Medicine — joint NTU/Imperial College London. Graduates receive an NTU MBBS degree. Early clinical exposure at TTSH and NTFGH.',
+ igpNote:'Interview required. H2 Biology + Chemistry strongly recommended.',
+ employerTypes:['Public healthcare institutions (hospitals, polyclinics)','Private healthcare providers','Government health agencies','Pharmaceutical & healthcare companies'],
+ careers:['Medical officer','Specialist','Surgeon','Public health physician'],
+ dur:'5 years',award:'MBBS'},
+{u:'NTU',cat:'eng',n:'Renaissance Engineering',officialUrl:'https://www.ntu.edu.sg/admissions/undergraduate/brochures',urlPrecision:'school-level-page',g10:'AAA/A',g90:'AAA/A',rp:70,in:62,qs:'#4',qsN:4,sal:5800,emp:96,
+ desc:'NTU\'s elite interdisciplinary engineering honours programme. Covers all engineering disciplines plus business and leadership. Interview-based, small cohort.',
+ igpNote:'Interview required. Scholarships frequently awarded (SPH, DSTA, SAF).',
+ employerTypes:['Engineering & manufacturing firms','Government agencies (infrastructure, defence, statutory boards)','Consulting engineering firms','Semiconductor & electronics companies'],
+ careers:['Technology leader','Engineering consultant','Defence engineer','Product manager'],
+ dur:'4 years',award:'BEng (Hons) + MBA modules'},
+{u:'NTU',cat:'comp',n:'Computer Science',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-computing-and-data-science',urlPrecision:'school-level-page',g10:'AAB/C',g90:'AAA/A',rp:65,in:487,qs:'#6',qsN:6,sal:5500,emp:89,
+ desc:'NTU SCSE ranked #6 globally in CS & IS (QS 2026). Known for AI, distributed systems, and data science. NTU #1 in Asia for data science research.',
+ igpNote:'H2 Mathematics recommended.',
+ employerTypes:['Technology companies (software, cloud, e-commerce)','Financial institutions (technology & analytics roles)','Government technology agencies','Consulting firms (technology practice)','Startups'],
+ careers:['Software engineer','AI researcher','Data scientist','Cloud architect'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NTU',cat:'comp',n:'Data Science & Artificial Intelligence',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-computing-and-data-science',urlPrecision:'school-level-page',g10:'AAB/B',g90:'AAA/A',rp:66.25,in:202,qs:'#4',qsN:4,sal:5800,emp:94,
+ desc:'NTU DSAI ranked #4 globally and #1 in Asia in Data Science & AI (QS 2026). One of the world\'s top AI programmes.',
+ igpNote:'H2 Mathematics essential. Physics advantageous.',
+ employerTypes:['Technology companies (software, cloud, e-commerce)','Financial institutions (technology & analytics roles)','Government technology agencies','Consulting firms (technology practice)','Startups'],
+ careers:['AI/ML engineer','Research scientist','Data scientist','Quantitative researcher'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NTU',cat:'comp',n:'Computer Engineering',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-computing-and-data-science',urlPrecision:'school-level-page',g10:'AAC/C',g90:'AAA/A',rp:62.5,in:253,qs:'#4',qsN:4,sal:6950,emp:96,
+ desc:'CCDS programme combining hardware and software — the highest-paying NTU undergraduate programme in GES 2025 at $6,950 median.',
+ igpNote:'H2 Mathematics + Physics recommended.',
+ employerTypes:['Technology companies (software, cloud, e-commerce)','Financial institutions (technology & analytics roles)','Government technology agencies','Consulting firms (technology practice)','Startups'],
+ careers:['Semiconductor engineer','Embedded systems developer','Hardware engineer','Systems architect'],
+ dur:'4 years',award:'BEng (Hons)'},
+{u:'NTU',cat:'comp',n:'Artificial Intelligence and Society',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-computing-and-data-science',urlPrecision:'school-level-page',g10:'ABC/C',g90:'AAA/A',rp:60,in:27,qs:'#4',qsN:4,sal:5000,emp:90,
+ desc:'Interdisciplinary programme examining AI from technical and societal perspectives — AI ethics, policy, human-AI interaction.',
+ igpNote:'New course — limited historical IGP.',
+ employerTypes:['Technology companies (software, cloud, e-commerce)','Financial institutions (technology & analytics roles)','Government technology agencies','Consulting firms (technology practice)','Startups'],
+ careers:['AI policy analyst','AI ethics researcher','Tech policy officer'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NTU',cat:'eng',n:'Aerospace Engineering',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-engineering/school-of-mechanical-and-aerospace-engineering',urlPrecision:'school-level-page',g10:'ABC/B',g90:'AAA/A',rp:61.25,in:103,qs:'#4',qsN:4,sal:4800,emp:92,
+ desc:'One of Southeast Asia\'s only dedicated Aerospace Engineering programmes. Covers aerodynamics, propulsion, avionics and structures.',
+ igpNote:'H2 Mathematics + Physics essential.',
+ employerTypes:['Engineering & manufacturing firms','Government agencies (infrastructure, defence, statutory boards)','Consulting engineering firms','Semiconductor & electronics companies'],
+ careers:['Aerospace engineer','Avionics engineer','Structural analyst','MRO engineer'],
+ dur:'4 years',award:'BEng (Hons)'},
+{u:'NTU',cat:'eng',n:'Bioengineering',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-engineering/school-of-chemistry--chemical-engineering-and-biotechnology',urlPrecision:'school-level-page',g10:'BCC/B',g90:'AAA/A',rp:56.25,in:119,qs:'Top 30',qsN:30,sal:4200,emp:91,
+ desc:'Combines engineering principles with biomedical sciences — medical devices, biosensors, tissue engineering and bioinformatics.',
+ igpNote:'H2 Biology recommended.',
+ employerTypes:['Engineering & manufacturing firms','Government agencies (infrastructure, defence, statutory boards)','Consulting engineering firms','Semiconductor & electronics companies'],
+ careers:['Biomedical engineer','Medical device developer','Clinical engineer'],
+ dur:'4 years',award:'BEng (Hons)'},
+{u:'NTU',cat:'eng',n:'Chemical & Biomolecular Engineering',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-engineering/school-of-chemistry--chemical-engineering-and-biotechnology',urlPrecision:'school-level-page',g10:'BCC/C',g90:'AAA/A',rp:55,in:178,qs:'#4',qsN:4,sal:4400,emp:90,
+ desc:'Covers process design, reaction engineering, thermodynamics and biotechnology. Strong petrochemical/pharmaceutical industry links.',
+ igpNote:'H2 Chemistry + Mathematics recommended.',
+ employerTypes:['Engineering & manufacturing firms','Government agencies (infrastructure, defence, statutory boards)','Consulting engineering firms','Semiconductor & electronics companies'],
+ careers:['Chemical/process engineer','Pharmaceutical engineer','R&D scientist'],
+ dur:'4 years',award:'BEng (Hons)'},
+{u:'NTU',cat:'eng',n:'Civil Engineering',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-engineering/school-of-civil-and-environmental-engineering',urlPrecision:'school-level-page',g10:'CCD/D',g90:'AAB/B',rp:48.75,in:119,qs:'#3',qsN:3,sal:4200,emp:96,
+ desc:'NTU Civil Engineering is top 10 globally (QS 2026). Covers structural, geotechnical, environmental and transportation engineering.',
+ igpNote:'H2 Mathematics + Physics recommended.',
+ employerTypes:['Engineering & manufacturing firms','Government agencies (infrastructure, defence, statutory boards)','Consulting engineering firms','Semiconductor & electronics companies'],
+ careers:['Civil/structural engineer','Transport engineer','Geotechnical engineer'],
+ dur:'4 years',award:'BEng (Hons)'},
+{u:'NTU',cat:'eng',n:'Electrical & Electronic Engineering',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-engineering/school-of-electrical-and-electronic-engineering',urlPrecision:'school-level-page',g10:'CCC/D',g90:'AAA/C',rp:51.25,in:688,qs:'#4',qsN:4,sal:4800,emp:86,
+ desc:'NTU EEE is ranked #4 globally (QS 2026). Largest engineering programme at NTU. Specialisations in power, microelectronics, signal processing.',
+ igpNote:'H2 Mathematics + Physics recommended.',
+ employerTypes:['Engineering & manufacturing firms','Government agencies (infrastructure, defence, statutory boards)','Consulting engineering firms','Semiconductor & electronics companies'],
+ careers:['Electronics engineer','Power systems engineer','Semiconductor engineer','Telecom engineer'],
+ dur:'4 years',award:'BEng (Hons)'},
+{u:'NTU',cat:'eng',n:'Environmental Engineering',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-engineering/school-of-civil-and-environmental-engineering',urlPrecision:'school-level-page',g10:'BCC/D',g90:'AAA/B',rp:53.75,in:54,qs:'Top 20',qsN:20,sal:4300,emp:90,
+ desc:'Combines civil engineering with environmental science — water treatment, air quality, waste management. Growing demand with Green Plan 2030.',
+ igpNote:'H2 Chemistry or Biology recommended.',
+ employerTypes:['Engineering & manufacturing firms','Government agencies (infrastructure, defence, statutory boards)','Consulting engineering firms','Semiconductor & electronics companies'],
+ careers:['Water/wastewater engineer','Environmental consultant','Sustainability engineer'],
+ dur:'4 years',award:'BEng (Hons)'},
+{u:'NTU',cat:'comp',n:'Information Engineering & Media',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-art--design-and-media',urlPrecision:'school-level-page',g10:'BCC/D',g90:'ABC/B',rp:53.75,in:120,qs:'#4',qsN:4,sal:4600,emp:90,
+ desc:'Bridges communication engineering (wireless, networking, multimedia) and media technology — 5G systems, audio/video processing.',
+ igpNote:'',
+ employerTypes:['Technology companies (software, cloud, e-commerce)','Financial institutions (technology & analytics roles)','Government technology agencies','Consulting firms (technology practice)','Startups'],
+ careers:['Telecom engineer','Broadcast engineer','Network engineer'],
+ dur:'4 years',award:'BEng (Hons)'},
+{u:'NTU',cat:'eng',n:'Maritime Studies',officialUrl:null,g10:'BCC/C',g90:'ABC/B',rp:55,in:135,qs:'Top 50',qsN:50,sal:4200,emp:89,
+ desc:'Only maritime-focused engineering degree in Singapore — naval architecture, marine engineering, port logistics. Strong ties with MPA.',
+ igpNote:'',
+ employerTypes:['Engineering & manufacturing firms','Government agencies (infrastructure, defence, statutory boards)','Consulting engineering firms','Semiconductor & electronics companies'],
+ careers:['Marine engineer','Naval architect','Port operations manager','Shipping manager'],
+ dur:'4 years',award:'BEng (Hons)'},
+{u:'NTU',cat:'eng',n:'Materials Engineering',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-engineering/school-of-materials-science-and-engineering',urlPrecision:'school-level-page',g10:'BCC/D',g90:'AAA/A',rp:53.75,in:176,qs:'#2',qsN:2,sal:4200,emp:90,
+ desc:'NTU Materials Science is ranked #2 globally (QS 2026) — the highest-ranked Singaporean subject. World-leading research in nanomaterials, batteries and semiconductors.',
+ igpNote:'H2 Chemistry + Mathematics recommended.',
+ employerTypes:['Engineering & manufacturing firms','Government agencies (infrastructure, defence, statutory boards)','Consulting engineering firms','Semiconductor & electronics companies'],
+ careers:['Materials scientist','Semiconductor process engineer','Battery researcher'],
+ dur:'4 years',award:'BEng (Hons)'},
+{u:'NTU',cat:'eng',n:'Mechanical Engineering',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-engineering/school-of-mechanical-and-aerospace-engineering',urlPrecision:'school-level-page',g10:'CCD/C',g90:'AAA/A',rp:50,in:422,qs:'#4',qsN:4,sal:4500,emp:87,
+ desc:'NTU Mechanical Engineering is ranked #4 globally (QS 2026). Covers thermofluids, solid mechanics, manufacturing and robotics.',
+ igpNote:'H2 Mathematics + Physics recommended.',
+ employerTypes:['Engineering & manufacturing firms','Government agencies (infrastructure, defence, statutory boards)','Consulting engineering firms','Semiconductor & electronics companies'],
+ careers:['Mechanical engineer','Manufacturing engineer','R&D engineer','Robotics engineer'],
+ dur:'4 years',award:'BEng (Hons)'},
+{u:'NTU',cat:'eng',n:'Process Engineering & Synthetic Chemistry',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-science/school-of-chemistry--chemical-engineering-and-biotechnology',urlPrecision:'school-level-page',g10:'ABC/C',g90:'AAA/A',rp:60,in:9,qs:'Top 20',qsN:20,sal:4300,emp:90,
+ desc:'NEW from AY2025/26. Very small cohort. Bridges chemical engineering and synthetic chemistry for pharmaceutical manufacturing and green chemistry.',
+ igpNote:'H2 Chemistry essential. New course — no prior IGP.',
+ employerTypes:['Engineering & manufacturing firms','Government agencies (infrastructure, defence, statutory boards)','Consulting engineering firms','Semiconductor & electronics companies'],
+ careers:['Process chemist','Pharmaceutical engineer','Green chemistry researcher'],
+ dur:'4 years',award:'BEng (Hons)'},
+{u:'NTU',cat:'eng',n:'Robotics',officialUrl:null,g10:'BBC/B',g90:'AAA/A',rp:58.75,in:34,qs:'#4',qsN:4,sal:5000,emp:92,
+ desc:'NEW from AY2025/26. Dedicated robotics programme — robot kinematics, AI for robotics, control systems, computer vision. Singapore investing heavily in automation.',
+ igpNote:'H2 Mathematics + Physics recommended.',
+ employerTypes:['Engineering & manufacturing firms','Government agencies (infrastructure, defence, statutory boards)','Consulting engineering firms','Semiconductor & electronics companies'],
+ careers:['Robotics engineer','Automation engineer','Robot software developer'],
+ dur:'4 years',award:'BEng (Hons)'},
+{u:'NTU',cat:'biz',n:'Business',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-business-(nanyang-business-school)',urlPrecision:'school-level-page',g10:'BBC/B',g90:'AAA/A',rp:58.75,in:732,qs:'Top 50',qsN:50,sal:4500,emp:87,
+ desc:'Nanyang Business School — top 50 globally (QS). 4-year programme with tracks in Finance, Accountancy, Marketing, Strategy, HR.',
+ igpNote:'Interview required. 732 intake places.',
+ employerTypes:['Banks and financial institutions','Management consulting firms','Multinational corporations (various sectors)','Government economic agencies'],
+ careers:['Banker','Management consultant','Marketing manager','Finance analyst'],
+ dur:'4 years',award:'BBA (Hons)'},
+{u:'NTU',cat:'biz',n:'Accountancy',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-business-(nanyang-business-school)',urlPrecision:'school-level-page',g10:'BBC/B',g90:'AAA/A',rp:58.75,in:298,qs:'Top 50',qsN:50,sal:4350,emp:96,
+ desc:'NBS Accountancy — ICPAS accredited. Big 4 recruitment is extremely active from this programme.',
+ igpNote:'Interview required.',
+ employerTypes:['Banks and financial institutions','Management consulting firms','Multinational corporations (various sectors)','Government economic agencies'],
+ careers:['Auditor (Big 4)','Management accountant','Tax consultant','Financial controller'],
+ dur:'4 years',award:'BAcc (Hons)'},
+{u:'NTU',cat:'biz',n:'Applied Computing in Finance',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-computing-and-data-science',urlPrecision:'school-level-page',g10:'AAC/C',g90:'AAA/A',rp:62.5,in:39,qs:'Top 50',qsN:50,sal:5500,emp:93,
+ desc:'Joint NBS/CCDS programme combining computing with finance — derivatives, risk, fintech. Highly targeted for quantitative finance roles.',
+ igpNote:'Interview required. H2 Mathematics essential.',
+ employerTypes:['Banks and financial institutions','Management consulting firms','Multinational corporations (various sectors)','Government economic agencies'],
+ careers:['Quantitative analyst','Fintech engineer','Algorithmic trader'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NTU',cat:'sci',n:'Biological Sciences',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-science/school-of-biological-sciences',urlPrecision:'school-level-page',g10:'AAB/C',g90:'AAA/A',rp:65,in:217,qs:'Top 30',qsN:30,sal:4000,emp:88,
+ desc:'Research-intensive programme covering molecular biology, genetics, microbiology and ecology. Interview-based.',
+ igpNote:'Interview required. H2 Biology + Chemistry essential.',
+ employerTypes:['Research institutions (A*STAR and affiliated centres)','Pharmaceutical & biotechnology companies','Government science & technology agencies','Universities (postgraduate/academic pathway)'],
+ careers:['Research scientist','Biotech scientist','Public health officer'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NTU',cat:'sci',n:'Chemistry & Biological Chemistry',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-science/school-of-chemistry--chemical-engineering-and-biotechnology',urlPrecision:'school-level-page',g10:'BCC/C',g90:'AAA/A',rp:55,in:170,qs:'Top 30',qsN:30,sal:4000,emp:88,
+ desc:'Covers organic, inorganic, physical and biological chemistry. Strong ties to pharmaceutical and specialty chemicals industry.',
+ igpNote:'H2 Chemistry essential.',
+ employerTypes:['Research institutions (A*STAR and affiliated centres)','Pharmaceutical & biotechnology companies','Government science & technology agencies','Universities (postgraduate/academic pathway)'],
+ careers:['Chemist','Pharmaceutical scientist','R&D researcher'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NTU',cat:'med',n:'Chinese Medicine',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-humanities',urlPrecision:'school-level-page',g10:'ABC/B',g90:'AAA/A',rp:61.25,in:39,qs:'N/A',qsN:999,sal:3800,emp:88,
+ desc:'5-year concurrent degree with clinical training. Integrates biomedical sciences with TCM theory and practice.',
+ igpNote:'Interview required. H2 Biology recommended.',
+ employerTypes:['Public healthcare institutions (hospitals, polyclinics)','Private healthcare providers','Government health agencies','Pharmaceutical & healthcare companies'],
+ careers:['TCM physician','Integrative medicine practitioner','TCM researcher'],
+ dur:'5 years',award:'BSc (Hons) + concurrent clinical'},
+{u:'NTU',cat:'sci',n:'Environmental Earth Systems Science',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-art--design-and-media',urlPrecision:'school-level-page',g10:'AAB/B',g90:'AAA/A',rp:66.25,in:57,qs:'Top 50',qsN:50,sal:4200,emp:89,
+ desc:'Interdisciplinary programme combining earth sciences, climate science and environmental systems. Interview-based.',
+ igpNote:'Interview required.',
+ employerTypes:['Research institutions (A*STAR and affiliated centres)','Pharmaceutical & biotechnology companies','Government science & technology agencies','Universities (postgraduate/academic pathway)'],
+ careers:['Environmental scientist','Climate change analyst','Sustainability consultant'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NTU',cat:'sci',n:'Mathematical Sciences',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-science/school-of-physical-and-mathematical-sciences',urlPrecision:'school-level-page',g10:'BCC/B',g90:'AAA/A',rp:56.25,in:135,qs:'Top 50',qsN:50,sal:4400,emp:89,
+ desc:'Pure and applied mathematics including statistics, operations research and financial mathematics. Strong base for quant finance and actuarial careers.',
+ igpNote:'H2 Mathematics essential.',
+ employerTypes:['Research institutions (A*STAR and affiliated centres)','Pharmaceutical & biotechnology companies','Government science & technology agencies','Universities (postgraduate/academic pathway)'],
+ careers:['Quantitative analyst','Actuary','Data scientist','Academic mathematician'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NTU',cat:'sci',n:'Physics / Applied Physics',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-science/school-of-physical-and-mathematical-sciences',urlPrecision:'school-level-page',g10:'CCC/D',g90:'AAA/A',rp:51.25,in:65,qs:'Top 50',qsN:50,sal:4000,emp:87,
+ desc:'Covers classical and modern physics, quantum mechanics, photonics and semiconductor physics. Strong PhD pathway.',
+ igpNote:'H2 Physics + Mathematics essential.',
+ employerTypes:['Research institutions (A*STAR and affiliated centres)','Pharmaceutical & biotechnology companies','Government science & technology agencies','Universities (postgraduate/academic pathway)'],
+ careers:['Research physicist','Semiconductor engineer','Optical engineer'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NTU',cat:'sci',n:'Double Major Programmes (Science)',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-science',urlPrecision:'college-level-page',g10:'AAB/B',g90:'AAA/A',rp:66.25,in:152,qs:'Top 30',qsN:30,sal:4500,emp:90,
+ desc:'NTU College of Science double major combinations including Biological Sciences & Chemistry, Chemistry & Mathematical Sciences, Physics & Mathematical Sciences.',
+ igpNote:'Interview required for most combinations.',
+ employerTypes:['Research institutions (A*STAR and affiliated centres)','Pharmaceutical & biotechnology companies','Government science & technology agencies','Universities (postgraduate/academic pathway)'],
+ careers:['Research scientist','Pharmaceutical scientist','Data scientist'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NTU',cat:'soc',n:'Communication Studies',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/wee-kim-wee-school-of-communication-and-information',urlPrecision:'school-level-page',g10:'ABC/B',g90:'AAA/A',rp:61.25,in:154,qs:'#2',qsN:2,sal:4200,emp:90,
+ desc:'Wee Kim Wee School — ranked #2 globally in Communication & Media Studies (QS 2026). Only USC ranks higher. Covers journalism, PR, advertising and digital media.',
+ igpNote:'Interview required.',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Journalist','PR consultant','Digital marketer','Communications manager'],
+ dur:'4 years',award:'BCom (Hons)'},
+{u:'NTU',cat:'soc',n:'Economics',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-social-sciences',urlPrecision:'school-level-page',g10:'ABC/B',g90:'AAA/A',rp:61.25,in:109,qs:'Top 50',qsN:50,sal:4400,emp:90,
+ desc:'Rigorous programme in micro, macro, econometrics and game theory. Strong pathway to MPA at LKYSPP.',
+ igpNote:'H2 Mathematics essential.',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Economist','Policy analyst','Economic consultant','Financial analyst'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NTU',cat:'soc',n:'Economics and Data Science',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-computing-and-data-science',urlPrecision:'school-level-page',g10:'AAB/B',g90:'AAA/A',rp:66.25,in:49,qs:'Top 50',qsN:50,sal:5000,emp:92,
+ desc:'Combines rigorous economics with data science and machine learning. Strong demand from fintech, policy and consulting sectors.',
+ igpNote:'H2 Mathematics essential.',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Data economist','Quantitative analyst','Policy data scientist'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NTU',cat:'soc',n:'Psychology',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-social-sciences',urlPrecision:'school-level-page',g10:'AAC/B',g90:'AAA/A',rp:63.75,in:105,qs:'Top 50',qsN:50,sal:3800,emp:88,
+ desc:'Covers cognitive, clinical, social and organisational psychology. Research-active department.',
+ igpNote:'',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Counsellor (postgrad required)','HR/I-O psychologist','Research psychologist'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NTU',cat:'soc',n:'Public Policy & Global Affairs',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-social-sciences',urlPrecision:'school-level-page',g10:'AAB/B',g90:'AAA/A',rp:66.25,in:36,qs:'Top 30',qsN:30,sal:4500,emp:91,
+ desc:'Highly interdisciplinary programme covering policy analysis, international relations and governance. Small elite cohort.',
+ igpNote:'',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Policy analyst','Diplomat','International civil servant'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NTU',cat:'soc',n:'Sociology',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-social-sciences',urlPrecision:'school-level-page',g10:'BBC/C',g90:'AAA/A',rp:57.5,in:84,qs:'Top 50',qsN:50,sal:3800,emp:87,
+ desc:'Covers social theory, research methods, social inequality and urban sociology. Gateway to social work, HR, policy and non-profit sectors.',
+ igpNote:'',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Social researcher','Policy analyst','HR specialist','Community developer'],
+ dur:'4 years',award:'BSocSci (Hons)'},
+{u:'NTU',cat:'soc',n:'Chinese',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-humanities',urlPrecision:'school-level-page',g10:'BBC/C',g90:'AAA/C',rp:57.5,in:73,qs:'Top 20',qsN:20,sal:3700,emp:86,
+ desc:'Covers Chinese language, literature, linguistics and cultural studies. Strong for China-facing careers, translation and education.',
+ igpNote:'Interview required.',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Chinese language teacher','Translator','China business liaison'],
+ dur:'4 years',award:'BA (Hons)'},
+{u:'NTU',cat:'soc',n:'English',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-humanities',urlPrecision:'school-level-page',g10:'BBC/C',g90:'AAA/A',rp:57.5,in:74,qs:'Top 20',qsN:20,sal:3700,emp:86,
+ desc:'Covers English literature, linguistics, rhetoric and creative writing. Gateway to publishing, communications, education and creative industries.',
+ igpNote:'Interview required.',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Editor','Journalist','English teacher','Content writer'],
+ dur:'4 years',award:'BA (Hons)'},
+{u:'NTU',cat:'soc',n:'History',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-humanities',urlPrecision:'school-level-page',g10:'BCC/B',g90:'AAB/C',rp:56.25,in:72,qs:'Top 50',qsN:50,sal:3700,emp:85,
+ desc:'Covers Singapore, Southeast Asian and world history. Research-focused with strong archival training.',
+ igpNote:'Interview required.',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Heritage officer','Archivist','History teacher','Museum curator'],
+ dur:'4 years',award:'BA (Hons)'},
+{u:'NTU',cat:'soc',n:'Linguistics & Multilingual Studies',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-humanities',urlPrecision:'school-level-page',g10:'BBC/C',g90:'AAA/A',rp:57.5,in:54,qs:'Top 30',qsN:30,sal:3700,emp:85,
+ desc:'Covers linguistic theory, multilingualism, sociolinguistics and discourse analysis. Strong for translation and language technology roles.',
+ igpNote:'Interview required.',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Computational linguist','Language teacher','Translator'],
+ dur:'4 years',award:'BA (Hons)'},
+{u:'NTU',cat:'soc',n:'Philosophy',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-humanities',urlPrecision:'school-level-page',g10:'BBC/C',g90:'AAB/C',rp:57.5,in:32,qs:'Top 50',qsN:50,sal:3700,emp:84,
+ desc:'Covers ethics, logic, metaphysics and philosophy of mind. Small cohort. Strong for law, policy, AI ethics and consulting via postgraduate education.',
+ igpNote:'Interview required.',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Policy analyst','AI ethics researcher','Lawyer (via postgrad)'],
+ dur:'4 years',award:'BA (Hons)'},
+{u:'NTU',cat:'soc',n:'Philosophy, Politics & Economics',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-humanities',urlPrecision:'school-level-page',g10:'AAB/B',g90:'AAA/A',rp:66.25,in:14,qs:'Top 30',qsN:30,sal:4500,emp:90,
+ desc:'NTU version of the famous interdisciplinary PPE. Extremely small cohort. Strong for public service scholarship and policy careers.',
+ igpNote:'',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Policy analyst','Diplomat','Management consultant'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NTU',cat:'soc',n:'SOH Double Major Programmes',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-humanities',urlPrecision:'school-level-page',g10:'AAA/C',g90:'AAA/A',rp:67.5,in:39,qs:'Top 30',qsN:30,sal:4000,emp:88,
+ desc:'School of Humanities double major combinations (e.g. English & History, Chinese & Linguistics). Interview required.',
+ igpNote:'Interview required.',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Educator','Heritage specialist','Translator','Policy officer'],
+ dur:'4 years',award:'BA (Hons)'},
+{u:'NTU',cat:'soc',n:'SSS Double Major Programmes',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-social-sciences',urlPrecision:'school-level-page',g10:'AAA/C',g90:'AAA/A',rp:67.5,in:19,qs:'Top 30',qsN:30,sal:4200,emp:89,
+ desc:'School of Social Sciences double major combinations (e.g. Economics & Psychology, Sociology & Economics). Very small cohort.',
+ igpNote:'',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Social researcher','Economist','Policy analyst'],
+ dur:'4 years',award:'BSocSci / BSc (Hons)'},
+{u:'NTU',cat:'arts',n:'Art, Design & Media',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-art--design-and-media',urlPrecision:'school-level-page',g10:'CCC/C',g90:'AAA/A',rp:52.5,in:125,qs:'Top 50',qsN:50,sal:3500,emp:86,
+ desc:'ADM offers tracks in visual communication, product design, animation and interactive media. Portfolio required.',
+ igpNote:'Portfolio + interview required.',
+ employerTypes:['Design & architecture practices','Government planning & built-environment agencies','Property development firms','Creative/media studios'],
+ careers:['Graphic designer','UX/UI designer','Animator','Art director'],
+ dur:'4 years',award:'BFA (Hons)'},
+{u:'NTU',cat:'soc',n:'Arts (Academic Discipline & Education)',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-art--design-and-media',urlPrecision:'school-level-page',g10:'BCC/B',g90:'AAA/A',rp:56.25,in:51,qs:'N/A',qsN:999,sal:3700,emp:100,
+ desc:'NIE teacher training programme for arts disciplines. 100% employment rate in GES 2025. Graduates teach in MOE secondary schools.',
+ igpNote:'Interview required.',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Secondary school teacher (arts/humanities)','Head of department'],
+ dur:'4 years',award:'BA/BSocSci (Hons)'},
+{u:'NTU',cat:'sci',n:'Science (Academic Discipline & Education)',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/national-institute-of-education',urlPrecision:'school-level-page',g10:'BBC/C',g90:'AAA/A',rp:57.5,in:26,qs:'N/A',qsN:999,sal:3700,emp:100,
+ desc:'NIE teacher training programme for science disciplines. 100% employment rate. Graduates teach in MOE secondary schools and JCs.',
+ igpNote:'Interview required.',
+ employerTypes:['Research institutions (A*STAR and affiliated centres)','Pharmaceutical & biotechnology companies','Government science & technology agencies','Universities (postgraduate/academic pathway)'],
+ careers:['Science/mathematics teacher','Head of department'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'NTU',cat:'soc',n:'Sport Science & Management',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/national-institute-of-education',urlPrecision:'school-level-page',g10:'BCC/D',g90:'AAB/B',rp:53.75,in:72,qs:'N/A',qsN:999,sal:3500,emp:88,
+ desc:'NIE programme combining sports science, coaching theory, and sports management. Singapore\'s SportSG drives demand.',
+ igpNote:'Interview required.',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Sports development officer','Performance analyst','Physical educator'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'SMU',cat:'law',n:'Law (LLB)',officialUrl:'https://www.smu.edu.sg/schools-institutes',urlPrecision:'school-directory-page',g10:'AAA/A',g90:'AAA/A',rp:70,in:182,qs:'Top 50',qsN:50,sal:5600,emp:95,
+ desc:'SMU School of Law offers an innovative American-model LLB with strong dispute resolution, tech law and corporate law tracks. Singapore\'s second law school.',
+ igpNote:'Interview required.',
+ employerTypes:['Law firms (various practice areas)','Government legal service','In-house legal departments (banks, corporations)'],
+ careers:['Advocate & solicitor','Arbitration specialist','In-house counsel','Legal tech specialist'],
+ dur:'4 years',award:'LLB (Hons)'},
+{u:'SMU',cat:'comp',n:'Computer Science',officialUrl:'https://www.smu.edu.sg/schools-institutes',urlPrecision:'school-directory-page',g10:'AAB/B',g90:'AAA/A',rp:66.25,in:135,qs:'Top 100',qsN:80,sal:6000,emp:88,
+ desc:'School of Computing & Information Systems — smaller cohort than NUS/NTU with higher industry engagement. Median grad salary of $5,800 (GES 2025).',
+ igpNote:'H2 Mathematics recommended.',
+ employerTypes:['Technology companies (software, cloud, e-commerce)','Financial institutions (technology & analytics roles)','Government technology agencies','Consulting firms (technology practice)','Startups'],
+ careers:['Software engineer','Data scientist','Product manager','Technology consultant'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'SMU',cat:'law',n:'Computing & Law',officialUrl:'https://www.smu.edu.sg/schools-institutes',urlPrecision:'school-directory-page',g10:'ABB/A',g90:'AAA/A',rp:65,in:30,qs:'Top 50',qsN:50,sal:6000,emp:95,
+ desc:'SMU\'s pioneering double degree combining full CS and full Law curricula over 5 years. Positions graduates for legal tech, data privacy law, AI governance.',
+ igpNote:'Interview required. H2 Mathematics and strong writing skills required.',
+ employerTypes:['Law firms (various practice areas)','Government legal service','In-house legal departments (banks, corporations)'],
+ careers:['Legal tech lawyer','Data privacy counsel','AI governance specialist'],
+ dur:'5 years',award:'LLB + BSc (Hons)'},
+{u:'SMU',cat:'biz',n:'Business Management',officialUrl:'https://www.smu.edu.sg/schools-institutes',urlPrecision:'school-directory-page',g10:'ABB/C',g90:'AAA/A',rp:62.5,in:980,qs:'Top 60',qsN:60,sal:4600,emp:92,
+ desc:'Lee Kong Chian School of Business — Harvard case study pedagogy. Ranked top 60 globally for Business. Mandatory internships for all undergrads.',
+ igpNote:'Interview required.',
+ employerTypes:['Banks and financial institutions','Management consulting firms','Multinational corporations (various sectors)','Government economic agencies'],
+ careers:['Management consultant','Investment analyst','Marketing manager','Entrepreneur'],
+ dur:'4 years',award:'BBM (Hons)'},
+{u:'SMU',cat:'biz',n:'Economics',officialUrl:'https://www.smu.edu.sg/schools-institutes',urlPrecision:'school-directory-page',g10:'BBB/C',g90:'AAA/A',rp:60,in:217,qs:'Top 100',qsN:80,sal:4200,emp:90,
+ desc:'School of Economics. Rigorous quantitative economics with strong policy analysis focus. Compulsory industry attachment.',
+ igpNote:'H2 Mathematics recommended.',
+ employerTypes:['Banks and financial institutions','Management consulting firms','Multinational corporations (various sectors)','Government economic agencies'],
+ careers:['Policy economist','Economic consultant','Financial analyst'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'SMU',cat:'biz',n:'Accountancy',officialUrl:'https://www.smu.edu.sg/schools-institutes',urlPrecision:'school-directory-page',g10:'BBB/C',g90:'AAA/A',rp:60,in:268,qs:'Top 50',qsN:50,sal:4000,emp:93,
+ desc:'Standalone accountancy degree (rare in Singapore). ICPAS accredited. Big 4 firms recruit intensively.',
+ igpNote:'',
+ employerTypes:['Banks and financial institutions','Management consulting firms','Multinational corporations (various sectors)','Government economic agencies'],
+ careers:['Auditor','Tax consultant','Financial controller','Management accountant'],
+ dur:'4 years',award:'BAcc (Hons)'},
+{u:'SMU',cat:'soc',n:'Social Sciences',officialUrl:'https://www.smu.edu.sg/schools-institutes',urlPrecision:'school-directory-page',g10:'BBB/C',g90:'AAA/A',rp:60,in:216,qs:'Top 100',qsN:80,sal:3800,emp:88,
+ desc:'School of Social Sciences covering Political Science, Sociology, and Psychology (declared after Year 1). Compulsory internship.',
+ igpNote:'Interview required (SMU interviews all shortlisted applicants).',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Policy analyst','Social researcher','HR specialist'],
+ dur:'4 years',award:'BSocSci (Hons)'},
+{u:'SMU',cat:'comp',n:'Information Systems Management',officialUrl:'https://www.smu.edu.sg/schools-institutes',urlPrecision:'school-directory-page',g10:'BBC/C',g90:'AAA/B',rp:57.5,in:406,qs:'Top 100',qsN:80,sal:4400,emp:91,
+ desc:'Covers enterprise IT, business analytics, cybersecurity, digital transformation and ERP systems. All students complete industry internships.',
+ igpNote:'Interview required (SMU interviews all shortlisted applicants).',
+ verificationFlag:'A v3.7 spot-check found a secondary source citing BBB/C (not BBC/C) for the 10th-percentile figure in an earlier admissions cycle. This may reflect a genuine year-on-year shift rather than an error, but we could not confirm the current figure against SMU\'s own live table in this pass — treat the 10th-percentile grade string here as needing direct re-verification against the official SMU IGP page before relying on it precisely.',
+ employerTypes:['Technology companies (software, cloud, e-commerce)','Financial institutions (technology & analytics roles)','Government technology agencies','Consulting firms (technology practice)','Startups'],
+ careers:['IT consultant','Business analyst','Systems analyst','Digital transformation manager'],
+ dur:'4 years',award:'BSc (Hons)'},
+{u:'SMU',cat:'comp',n:'Software Engineering (WSDeg)',officialUrl:'https://www.smu.edu.sg/schools-institutes',urlPrecision:'school-directory-page',g10:'BBC/B',g90:'AAA/C',rp:58.75,in:89,qs:'Top 100',qsN:80,sal:4500,emp:92,
+ desc:'Work-study degree — students alternate between university semesters and industry work terms. Highly practical programme.',
+ igpNote:'Interview required (SMU interviews all shortlisted applicants). Includes mandatory industry stints.',
+ employerTypes:['Technology companies (software, cloud, e-commerce)','Financial institutions (technology & analytics roles)','Government technology agencies','Consulting firms (technology practice)','Startups'],
+ careers:['Software engineer','DevOps engineer','Full-stack developer'],
+ dur:'4 years (work-study)',award:'BSc (Hons)'},
+{u:'SMU',cat:'soc',n:'Integrative Studies (CIS)',officialUrl:'https://www.smu.edu.sg/schools-institutes',urlPrecision:'school-directory-page',g10:'ABB/A',g90:'AAA/A',rp:65,in:71,qs:'N/A',qsN:999,sal:4500,emp:90,
+ desc:'College of Integrative Studies — highly flexible, student-designed curriculum. Students declare a major after broad exposure. Interview-based.',
+ igpNote:'Interview required.',
+ employerTypes:['Government ministries & statutory boards','Media & communications organisations','Research & policy institutions','Education institutions'],
+ careers:['Varies by major declared — all fields'],
+ dur:'4 years',award:'BA / BSc / BBM (Hons)'},
+{u:'NUS',cat:'dblmajor',n:'Economics with Business Analytics',officialUrl:'https://www.comp.nus.edu.sg/programmes/ug/ba/',urlPrecision:'exact-programme-page',g10:'AAB/B',g90:'AAA/A',rp:66.25,in:null,qs:'Top 10',qsN:10,sal:5500,emp:92,
+ desc:'Double major combining rigorous economics with data-driven business analytics. Requires Year 12/H2-level pass in Mathematics. Popular pathway into quant-heavy roles in banking and consulting.',
+ igpNote:'Requires H2 pass in Mathematics (NUS stated prerequisite for this combination).',
+ employerTypes:['Varies by combined disciplines — see individual majors above for typical sectors'],
+ careers:['Quantitative economist','Business analyst','Data-driven policy researcher'],
+ dur:'4 years',award:'BSc (Double Major)'},
+{u:'NUS',cat:'dblmajor',n:'Economics with Management',officialUrl:null,g10:'ABB/C',g90:'AAA/A',rp:62.5,in:null,qs:'Top 10',qsN:10,sal:5000,emp:91,
+ desc:'Combines economic theory with management practice — strategy, organisational behaviour and finance. Requires H2 Mathematics.',
+ igpNote:'Requires H2 pass in Mathematics (NUS stated prerequisite for this combination).',
+ employerTypes:['Varies by combined disciplines — see individual majors above for typical sectors'],
+ careers:['Management consultant','Strategy analyst','Corporate economist'],
+ dur:'4 years',award:'BSc (Double Major)'},
+{u:'NUS',cat:'dblmajor',n:'Psychology with Management',officialUrl:null,g10:'ABB/C',g90:'AAA/A',rp:62.5,in:null,qs:'Top 10',qsN:10,sal:4600,emp:89,
+ desc:'Combines behavioural science with organisational management — useful for HR strategy, consumer insight and people analytics roles. Requires H2 Mathematics.',
+ igpNote:'Requires H2 pass in Mathematics (NUS stated prerequisite for this combination).',
+ employerTypes:['Varies by combined disciplines — see individual majors above for typical sectors'],
+ careers:['People analytics specialist','HR strategist','Consumer researcher'],
+ dur:'4 years',award:'BSc (Double Major)'},
+{u:'NUS',cat:'dblmajor',n:'Computer Engineering with Innovation & Design',officialUrl:'https://ceg.nus.edu.sg/',urlPrecision:'exact-programme-page',g10:'AAA/B',g90:'AAA/A',rp:68.75,in:null,qs:'#4',qsN:4,sal:5800,emp:93,
+ desc:'Combines computer engineering with design thinking and innovation methodology. Requires H2 Mathematics and Physics or Chemistry.',
+ igpNote:'Requires H2 Mathematics and (Physics or Chemistry) — NUS stated prerequisite.',
+ employerTypes:['Varies by combined disciplines — see individual majors above for typical sectors'],
+ careers:['Product design engineer','Hardware innovation lead','R&D engineer'],
+ dur:'4 years',award:'BEng (Double Major)'},
+{u:'NUS',cat:'dblmajor',n:'Engineering with Management',officialUrl:null,g10:'ABB/C',g90:'AAA/A',rp:62.5,in:null,qs:'#8',qsN:8,sal:5200,emp:91,
+ desc:'Combines core engineering training with business management, aimed at students who want technical grounding plus leadership/management skills. Requires H2 Mathematics.',
+ igpNote:'Requires H2 pass in Mathematics (NUS stated prerequisite for this combination).',
+ employerTypes:['Varies by combined disciplines — see individual majors above for typical sectors'],
+ careers:['Technical project manager','Operations consultant','Engineering manager'],
+ dur:'4 years',award:'BEng (Double Major)'},
+{u:'NTU',cat:'dblmajor',n:'Economics and Psychology',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-social-sciences',urlPrecision:'school-level-page',g10:'AAB/B',g90:'AAA/A',rp:66.25,in:null,qs:'Top 30',qsN:30,sal:4600,emp:89,
+ desc:'NTU School of Social Sciences double major, equal weighting between both disciplines with an interdisciplinary Final Year Project option. Both majors appear on the same degree certificate.',
+ igpNote:'Interview may be required depending on cohort. Both majors weighted equally.',
+ employerTypes:['Varies by combined disciplines — see individual majors above for typical sectors'],
+ careers:['Behavioural economist','People analytics specialist','Policy researcher'],
+ dur:'4 years',award:'BSocSci (Double Major)'},
+{u:'NTU',cat:'dblmajor',n:'English and History',officialUrl:'https://www.ntu.edu.sg/education/colleges-schools/college-of-humanities--arts-and-social-sciences/school-of-humanities',urlPrecision:'school-level-page',g10:'ABB/A',g90:'AAA/A',rp:65,in:null,qs:'Top 30',qsN:30,sal:3800,emp:86,
+ desc:'NTU School of Humanities double major. Both English Literature and History are read with equal weighting over 4 years, with an interdisciplinary FYP option.',
+ igpNote:'Both majors weighted equally on the same degree certificate.',
+ employerTypes:['Varies by combined disciplines — see individual majors above for typical sectors'],
+ careers:['Educator','Heritage specialist','Editor/writer'],
+ dur:'4 years',award:'BA (Double Major)'}];
+
+
+// University categories and QS ranking data (subject/faculty/overall — kept as three
+// distinct concepts, never collapsed into one number; see logic/positioning.js and the
+// methodology page for why).
+
+const CATS={
+  comp:{label:'Computing & IT',color:'var(--c-comp)',bg:'var(--c-comp-a)'},
+  eng:{label:'Engineering',color:'var(--c-eng)',bg:'var(--c-eng-a)'},
+  biz:{label:'Business & Finance',color:'var(--c-biz)',bg:'var(--c-biz-a)'},
+  law:{label:'Law',color:'var(--c-law)',bg:'var(--c-law-a)'},
+  med:{label:'Medicine & Health',color:'var(--c-med)',bg:'var(--c-med-a)'},
+  sci:{label:'Science',color:'var(--c-sci)',bg:'var(--c-sci-a)'},
+  arts:{label:'Arts & Design',color:'var(--c-arts)',bg:'var(--c-arts-a)'},
+  soc:{label:'Social Sciences & Humanities',color:'var(--c-soc)',bg:'var(--c-soc-a)'},
+  dblmajor:{label:'Double Major',color:'#B45309',bg:'rgba(180,83,9,.1)'},
+};
+
+// Overall university QS World Ranking history — verified against official NUS/NTU press releases
+// and QS World University Rankings archives. This is UNIVERSITY-LEVEL (overall), not per-course/
+// per-subject, because QS does not publish a reliable 10-year per-course ranking history and we
+// won't fabricate one. Shown transparently as "university trend" in the drawer.
+// General (university-level, not course-specific) guidance on holistic admissions / extracurriculars.
+// No university publishes a course-by-course "these activities help this course" rubric, so this is
+// intentionally the same text for every course at a given university — sourced from each university's
+// own admissions pages (NUS Aptitude-Based Admissions, NTU ABA, SMU holistic admissions statement).
+const UNI_ABA={
+  NUS:{desc:'NUS asks every applicant — regardless of grades — to list up to 4 achievements or activities (CCAs, competitions, leadership roles, volunteering, notable projects or work experience) and answer a short response question. NUS gives examples like Olympiad medals, representing Singapore in arts or sport, and leadership positions outside school. For Medicine specifically, if your score falls just below the published reference profile, a separate portfolio-based scheme (ABAS) can still be considered.'},
+  NTU:{desc:'NTU runs Aptitude-Based Admissions as a distinct step: a short essay (up to 500 words) plus at least one appraisal form from a teacher or CCA advisor who isn\u2019t a family member. NTU\u2019s own page notes that shortlisted candidates may be invited to an interview and asked to show supporting evidence of what they wrote about.'},
+  SMU:{desc:'SMU doesn\u2019t run a separate scheme — every application is assessed holistically as standard practice. SMU\u2019s stated criteria include leadership in co-curricular activities, community service and volunteering, notable awards, and relevant work or internship experience. This lines up with SMU interviewing essentially all shortlisted applicants across every programme.'},
+};
+
+// QS World University Rankings BY SUBJECT groups everything into 5 broad Faculty Areas
+// (it does not rank individual majors/courses). These are the actual published 2026 figures
+// for NUS and NTU, sourced from each university's own rankings page — checked Aug 2026.
+// SMU and NTU's Life Sciences & Medicine figure are omitted where we could not verify a
+// specific number, rather than estimated.
+const QS_FACULTY_2026={
+  'Engineering & Technology':{NUS:8,NTU:10},
+  'Natural Sciences':{NUS:13,NTU:18},
+  'Life Sciences & Medicine':{NUS:14},
+  'Social Sciences & Management':{NUS:8,NTU:21},
+  'Arts & Humanities':{NUS:17,NTU:40},
+};
+
+const CAT_TO_FACULTY={comp:'Engineering & Technology',eng:'Engineering & Technology',sci:'Natural Sciences',med:'Life Sciences & Medicine',law:'Social Sciences & Management',biz:'Social Sciences & Management',soc:'Social Sciences & Management',arts:'Arts & Humanities'};
+
+const QS_TREND={
+  NUS:[{y:2020,r:11},{y:2021,r:11},{y:2022,r:11},{y:2023,r:11},{y:2024,r:8},{y:2025,r:8},{y:2026,r:8}],
+  NTU:[{y:2020,r:13},{y:2021,r:13},{y:2022,r:12},{y:2023,r:19},{y:2024,r:26},{y:2025,r:15},{y:2026,r:12}],
+  SMU:null, // SMU is a specialist (business-focused) university not consistently ranked in QS overall WUR — omitted rather than estimated.
+};
+
+// Single source of truth for "this university's current overall QS rank" (3.2) — anywhere in
+// the UI that needs this fact should call this, not hardcode a separate number.
+function currentQSOverall(uni){
+  const t=QS_TREND[uni];
+  return (t&&t.length)?t[t.length-1]:null;
+}
+
+
+// Central source-provenance registry. Every officially-sourced figure in the UI points at
+// an entry here rather than a raw URL scattered through the markup.
+
+// ═══════════════════════════════
+// SOURCES REGISTRY (3.2)
+// Central provenance store. Every officially-sourced figure in the UI (IGP, salary,
+// employment, QS rankings) should point at an entry here instead of a raw URL scattered
+// inline throughout the markup — one place to update if a source moves or a year rolls over.
+// status meanings:
+//   Official     — figure published directly by the cited organisation
+//   Derived      — UnifinderSg computed this from official figures (e.g. RP from IGP grade bands)
+//   Illustrative — UnifinderSg's own summary/examples, not itself an official published figure
+// UnifinderSg does not have an "Unverified" entry below because anything we couldn't verify at
+// all was left out of the dataset rather than shown with a placeholder status.
+// ═══════════════════════════════
+const SOURCES={
+  nus_igp:{org:'National University of Singapore',title:'Indicative Grade Profile',url:'https://www.nus.edu.sg/oam/admissions/indicative-grade-profile',academicYear:'AY2025/26',status:'Official',sourceType:'Official University',lastVerified:'2026-09-12',verificationStatus:'Directly re-fetched and cross-checked against all 21 published single-degree IGP entries (v3.7 audit)'},
+  ntu_igp:{org:'Nanyang Technological University',title:'Indicative Grade Profile',url:'https://www.ntu.edu.sg/admissions/undergraduate/indicative-grade-profile',academicYear:'AY2025/26',status:'Official',sourceType:'Official University',lastVerified:'2026-09-12',verificationStatus:'Spot-checked (5 programmes) against the official PDF\'s published figures (v3.7 audit) — not every listed NTU programme was individually re-checked this pass'},
+  smu_igp:{org:'Singapore Management University',title:'Admissions — Indicative Grade Profile',url:'https://admissions.smu.edu.sg/admissions-requirements/indicative-grade-profile',academicYear:'AY2025/26',status:'Official',sourceType:'Official University',lastVerified:'2026-09-12',verificationStatus:'Spot-checked (9 of 10 programmes) — one (Information Systems Management) flagged for direct re-verification, see that course\'s own note'},
+  ges:{org:'Participating universities / MOE-coordinated survey',title:'Graduate Employment Survey',url:'https://www.moe.gov.sg/graduate-employment-survey',academicYear:'GES 2025',status:'Official',sourceType:'MOE',lastVerified:null,verificationStatus:'Not re-verified in the v3.7 audit pass'},
+  qs_subject:{org:'QS Quacquarelli Symonds',title:'QS World University Rankings by Subject',url:'https://www.topuniversities.com/subject-rankings',academicYear:'2026',status:'Official',sourceType:'Other authoritative source',lastVerified:null,verificationStatus:'Not re-verified in the v3.7 audit pass'},
+  qs_faculty:{org:'QS Quacquarelli Symonds',title:'QS World University Rankings by Faculty Area',url:'https://www.topuniversities.com/rankings/faculty-area',academicYear:'2026',status:'Official',sourceType:'Other authoritative source',lastVerified:null,verificationStatus:'Not re-verified in the v3.7 audit pass'},
+  qs_overall:{org:'QS Quacquarelli Symonds',title:'QS World University Rankings',url:'https://www.topuniversities.com/university-rankings/world-university-rankings',academicYear:'2020–2026',status:'Official',sourceType:'Other authoritative source',lastVerified:null,verificationStatus:'Not re-verified in the v3.7 audit pass'},
+  rp_derived:{org:'UnifinderSg',title:'RP70 rank-points figure, rebased by UnifinderSg from each university\'s officially published grade-string IGP — NUS/NTU/SMU have not yet published a native 70-point IGP table themselves (confirmed as of this audit), so any RP70 number anywhere, including here, is a derived conversion, not a university-published figure',url:null,academicYear:null,status:'Derived',sourceType:'UnifinderSg',lastVerified:'2026-09-12',verificationStatus:'Confirmed via official NUS admissions FAQ that a native UAS70 grade profile has not yet been established for this cycle'},
+  unipath_synthesis:{org:'UnifinderSg',title:'Course summary, example careers, and employer-sector examples — written by UnifinderSg, not copied from an official university publication',url:null,academicYear:null,status:'Illustrative',sourceType:'UnifinderSg',lastVerified:null,verificationStatus:'Editorial content, not a factual claim requiring source verification'},
+};
+
+// Compact provenance badge — a small pill, not a giant inline URL. Click/tap opens the source
+// where one exists; hover/focus shows the academic year and status via the title attribute.
+function sourceBadge(sourceKey,extraLabel){
+  const s=SOURCES[sourceKey];
+  if(!s) return '';
+  const isOfficial=s.status==='Official';
+  const label=extraLabel||(isOfficial?'Official source':s.status==='Derived'?'UnifinderSg-derived':'UnifinderSg synthesis');
+  const yearPart=s.academicYear?` · ${s.academicYear}`:'';
+  const verifiedPart=s.lastVerified?` · verified ${s.lastVerified}`:'';
+  const tip=`${label}: ${s.org}${yearPart}${verifiedPart}`;
+  const inner=s.url
+    ? `<a href="${s.url}" target="_blank" class="src-badge src-${s.status.toLowerCase()}" title="${tip}">${label} ↗</a>`
+    : `<span class="src-badge src-${s.status.toLowerCase()}" tabindex="0" title="${tip}">${label}</span>`;
+  return inner;
+}
+
+// Sourced directly from each university's/MOE's own admissions & scholarships pages (checked Aug 2026).
+// Amounts and deadlines are set annually by each institution — always confirm on the linked official page
+// before relying on a figure here. We deliberately did not include a "need-based" filter or invent bursary
+// amounts we couldn't verify from an official source.
+const SCHOLARSHIPS=[
+  {name:'NUS Scholarships (Global Merit / Merit / Undergraduate)',uni:'NUS',cit:'SC',bond:'no',
+   amount:'100% tuition fee coverage (after MOE Tuition Grant) for the normal candidature period',
+   notes:'One common application considers you for all three tiers, plus a guaranteed 1-semester overseas exchange placement. Applications for AY2026 ran 1 Feb – 19 Mar 2026 — check the official page for next year\'s window.',
+   link:'https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-citizens'},
+  {name:'NUS scholarships for PR / ASEAN / international freshmen (incl. ASEAN Undergraduate Scholarship)',uni:'NUS',cit:'PR/International',bond:'varies',
+   amount:'Up to 100% coverage of subsidised tuition fees (after MOE Tuition Grant), depending on the specific award',
+   notes:'NUS groups the ASEAN Undergraduate Scholarship, Science & Technology Undergraduate Scholarship, and NUS International Undergraduate Scholarship under this pool. Exact eligibility (PR / ASEAN national / international) and bond terms differ by award — check the official page.',
+   link:'https://www.nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents'},
+  {name:'NTU Nanyang Merit Scholarship',uni:'NTU',cit:'Any',bond:'no',
+   amount:'100% tuition fee coverage (after Tuition Grant) + S$5,000/year living allowance + overseas travel allowance',
+   notes:'Open to all nationalities. Requires maintaining a minimum CGPA of 3.5/5.0 each semester. No bond beyond the standard 3-year Tuition Grant bond that PR/international recipients already sign.',
+   link:'https://www.ntu.edu.sg/admissions/undergraduate/scholarships/scholarship/Nanyang_Merit_Scholarship'},
+  {name:'NTU Nanyang Scholarship',uni:'NTU',cit:'Any',bond:'no',
+   amount:'100% tuition fee coverage + living, travel, accommodation and computer allowances (exact figures set yearly — check the official page)',
+   notes:'NTU\'s most competitive undergraduate award. Deadline lines up with your admission application deadline (varies by qualification type — IB, A-Level, etc).',
+   link:'https://www.ntu.edu.sg/admissions/undergraduate/scholarships'},
+  {name:'SMU Merit Scholarship Programme',uni:'SMU',cit:'Any',bond:'no',
+   amount:'Full four-year tuition fee waiver + a growth opportunities allowance',
+   notes:'Up to 35 awarded per year, open to any nationality with no restriction on major. Indicate interest directly in the scholarship section of your SMU admission application — there\'s no separate form.',
+   link:'https://admissions.smu.edu.sg/financial-matters/financial-aid/smu-merit-scholarship-programme'},
+  {name:'SMU ASEAN Undergraduate Scholarship',uni:'SMU',cit:'ASEAN',bond:'no',
+   amount:'100% coverage of subsidised undergraduate tuition fees (after MOE Tuition Grant)',
+   notes:'For citizens of ASEAN member countries, excluding Singapore. No bond attached to the scholarship itself, but recipients must take up the MOE Tuition Grant (which carries its own terms).',
+   link:'https://admissions.smu.edu.sg/financial-aid/asean-undergraduate-scholarship'},
+  {name:'MOE Tuition Grant Scheme',uni:'All (NUS/NTU/SMU + other autonomous universities)',cit:'SC/PR/International',bond:'varies',
+   amount:'Subsidises tuition down to a set rate across 3 tiers (A/B/C) by citizenship — check your specific programme\'s fee page for the exact subsidised amount',
+   notes:'This is the base subsidy nearly every SC/PR/international student receives before any scholarship on top of it — not a competitive award. Singapore Citizens: no bond. PRs and international students: 3-year bond to work for a Singapore-registered company after graduating.',
+   link:'https://www.moe.gov.sg/financial-matters/tuition-grant-scheme'},
+];
+
+
+</script>
+<script>
+const DBX=(n,u)=>DB.find(c=>c.u==u&&c.n==n),FIXES=[];
+(()=>{const f=(u,n,fn,t)=>{const c=DBX(n,u);if(c){fn(c);FIXES.push({c,t})}};
+f('SMU','Computer Science',c=>{c.desc=c.desc.replace('$5,800 (GES 2025)','$6,000 (GES 2025, unchanged from 2024)')},'Description cited $5,800, which was the 2023 median. SMU reports a 2025 median of $6,000, matching the salary field.');
+f('NUS','Computer Engineering',c=>{c.desc=c.desc.replace('NUS Engineering ranked #8 globally (QS 2026).','Subject rank #4 is the CS &amp; IS discipline; NUS Engineering &amp; Technology ranks #8 at faculty level (QS 2026).')},'Description mixed the faculty-level rank (#8) with the subject rank (#4). Wording clarified, no figure changed.');
+f('SMU','Economics',c=>{c.sal=4500},'Salary field was 4,200. SMU reports a 2025 Economics median of $4,500.');
+f('SMU','Information Systems Management',c=>{c.sal=5400},'Salary field was 4,400. SMU reports a 2025 Information Systems median of $5,400.')})();
+SOURCES.smu_ges25={org:'Singapore Management University (JAUGES 2025 release)',title:'SMU graduate salaries by degree',url:'https://news.smu.edu.sg/news/2026/03/09/singapore-management-university-graduates-remain-resilient-cautious-job-market-914',academicYear:'GES 2025',status:'Official',lastVerified:'2026-12-21'};
+const $=s=>document.querySelector(s),H2={A:20,B:17.5,C:15,D:12.5,E:10,S:5,U:0},H1={A:10,B:8.75,C:7.5,D:6.25,E:5,U:0};
+const CAT={comp:'Computing',eng:'Engineering',biz:'Business',law:'Law',med:'Health',sci:'Science',arts:'Arts & Design',soc:'Social Sci & Humanities',dblmajor:'Double Major'};
+const SUBJ=['Mathematics','Further Mathematics','Physics','Chemistry','Biology','Computing','Economics','Geography','History','Literature in English','Management of Business','Principles of Accounting','Art','Chinese Language and Literature'];
+const POS={above:['Comfortably clear','#fff','#15803D'],within:['In range','#14532D','#BBF7D0'],low:['Right at the line','#713F12','#FDE68A'],near:['Just under','#713F12','#FEF08A'],below:['Below the line','#7F1D1D','#FECACA']};
+const H1S=['Art','Economics','French','General Paper','Geography','German','History','Japanese','Literature in English','Mathematics','Physics'].filter(s=>s!='General Paper'),
+MTLS=['Chinese Language (H1)','Malay Language (H1)','Tamil Language (H1)','Bengali (H1)','Gujarati (H1)','Hindi (H1)','Panjabi (H1)','Urdu (H1)','Chinese B','Malay B','Tamil B','Chinese Language and Literature (H2)','Malay Language and Literature (H2)','Tamil Language and Literature (H2)'],
+H3S=['Art','Biology','Chemistry','Chinese Language and Literature','Economics','Geography','History','Literature in English','Malay Language and Literature','Mathematics','Music','Physics','Tamil Language and Literature'];
+const REQ={comp:['math'],eng:['math','physic'],med:['biology','chem']};
+const g2rp=s=>{if(!s)return null;const[a,b]=s.split('/');if(!a||a.length!==3||H1[b]===undefined)return null;let t=H1[b];for(const c of a){if(H2[c]===undefined)return null;t+=H2[c]}return t};
+function pos(x,c){const hi=g2rp(c.g90);if(x>=c.rp)return hi!==null&&x>=hi?'above':x<c.rp+2?'low':'within';return x>=c.rp-2?'near':'below'}
+function al(h2,gp,h1,mtl){const v=h2.filter(s=>s.g);if(v.length<3||!gp)return null;const s=[...v].sort((a,b)=>H2[b.g]-H2[a.g]),b3=s.slice(0,3).reduce((t,x)=>t+H2[x.g],0)+H1[gp];let best=b3,lbl='3 H2 + GP';const t=(r,m,l)=>{if(r/m*70>best){best=r/m*70;lbl=l}},a=h1?H1[h1]:0,m=mtl?H1[mtl]:0,f=s[3]?H2[s[3].g]/2:0;
+if(h1)t(b3+a,80,'+ H1');if(mtl)t(b3+m,80,'+ MTL');if(h1&&mtl)t(b3+a+m,90,'+ H1 + MTL');if(s[3]){t(b3+f,80,'+ 4th H2 (as H1)');if(mtl)t(b3+f+m,90,'+ 4th H2 + MTL')}return{rp:Math.round(best*100)/100,lbl}}
+const ibRP=n=>n>=43?70:n>=41?68.75:n>=40?67.5:n>=38?65:n>=37?62.5:n>=35?60:n>=33?57.5:n>=31?55:n>=29?52.5:n>=28?50:45;
+const S={m:'al',h2:[{n:'Mathematics',g:''},{n:'Economics',g:''},{n:'Chemistry',g:''},{n:'',g:''}],gp:'',h1:'',h1n:'',mtl:'',mtln:'',h3:'',h3n:'',ib:['','','','','',''],ibn:['','','','','',''],tok:'',ee:''};
+let VF='',hist=[],FU='',WI=0,fav=new Set(),cmp=new Set(),favOnly=false,cur=null,hasCur=0;
+try{hist=JSON.parse(localStorage.getItem('cs_hist')||'[]');fav=new Set(JSON.parse(localStorage.getItem('cs_fav')||'[]'));const t=localStorage.getItem('cs_t');if(t)document.documentElement.dataset.t=t}catch(e){}
+if(!document.documentElement.dataset.t&&matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.t='dark';
+const key=c=>c.u+'::'+c.n,go=h=>$(h).scrollIntoView({behavior:'smooth'}),opt=(a,sel,ph)=>`<option value="">${ph}</option>`+a.map(x=>`<option${x==sel?' selected':''}>${x}</option>`).join('');
+function form(){const G=['A','B','C','D','E','S','U'];
+if(S.m=='al'){$('#form').innerHTML=S.h2.map((s,i)=>`<div class="row"><select data-k="n" data-i="${i}">${opt(H2_SUBJECTS,s.n,i<3?'H2 subject':'4th H2 (optional)')}</select><select data-k="g" data-i="${i}">${opt(G,s.g,'Grade')}</select></div>`).join('')+`<label class="l">General Paper (required)</label><div class="row"><select disabled><option>H1 General Paper</option></select><select data-k="gp">${opt(['A','B','C','D','E','U'],S.gp,'Grade')}</select></div><label class="l">H1 contrasting / 4th subject · optional</label><div class="row"><select data-k="h1n">${opt(H1S,S.h1n,'Choose subject…')}</select><select data-k="h1">${opt(['A','B','C','D','E','U'],S.h1,'Grade')}</select></div><label class="l">Mother Tongue Language · optional</label><div class="row"><select data-k="mtln">${opt(MTLS,S.mtln,'Choose MTL…')}</select><select data-k="mtl">${opt(['A','B','C','D','E','U'],S.mtl,'Grade')}</select></div><p class="note">H1 and MTL count only if they <b>raise</b> your score, so filling them in never hurts.</p><label class="l">H3 subject · optional</label><div class="row"><select data-k="h3n">${opt(H3S,S.h3n,'Not taken')}</select><select data-k="h3">${opt(['Distinction','Merit','Pass','Ungraded'],S.h3,'Grade')}</select></div><p class="note"><b>H3 adds no Rank Points</b>, because MOE and SEAB don't award any. It is recorded because some courses and scholarships consider it as a tie-breaker.</p></div>`}
+else{const og=IB_SUBJECT_GROUPS.map(g=>`<optgroup label="${g.group}">${g.subjects.map(s=>`<option>${s}</option>`).join('')}</optgroup>`).join(''),row=i=>`<div class="row"><select data-k="ibn" data-i="${i}" aria-label="Subject ${i+1}"><option value="">Choose subject…</option>${og}</select><select data-k="ib" data-i="${i}" aria-label="Grade ${i+1}">${opt([7,6,5,4,3,2,1],S.ib[i],'Grade')}</select></div>`,TG=['A','B','C','D','E'];
+$('#form').innerHTML=`<label class="l">Higher Level (HL) · exactly 3 subjects</label>${[0,1,2].map(row).join('')}<label class="l">Standard Level (SL) · exactly 3 subjects</label>${[3,4,5].map(row).join('')}<label class="l">Core · Theory of Knowledge and Extended Essay</label><div class="row"><select data-k="tok" aria-label="TOK grade">${opt(TG,S.tok,'TOK grade')}</select><select data-k="ee" aria-label="EE grade">${opt(TG,S.ee,'EE grade')}</select></div><div class="note" id="ibt" style="margin-top:12px"></div>`;
+document.querySelectorAll('#form select[data-k=ibn]').forEach(e=>e.value=S.ibn[e.dataset.i]||'')}}
+const tb=(t,e)=>!t||!e?null:t=='E'||e=='E'?0:(s=>s>=5?3:s>=3?2:s>=2?1:0)(({A:3,B:2,C:1,D:0})[t]+({A:3,B:2,C:1,D:0})[e]);
+function dup(){if(S.m=='ib'){const n=S.ibn.filter(Boolean),d=n.find((x,i)=>n.indexOf(x)!=i);if(d)return`"${d}" is chosen twice. Each IB subject can only count once.`;if(S.ib.some((g,i)=>g&&!S.ibn[i]))return'Choose a subject for every grade you entered.';return''}if(S.m!='al')return'';const n=S.h2.filter(s=>s.n&&s.g).map(s=>s.n),d=n.find((x,i)=>n.indexOf(x)!=i);if(d)return`"${d}" is chosen twice as an H2 subject. Each subject can only count once.`;for(const[k,l]of[['h1n','H1'],['mtln','MTL'],['h3n','H3']])if(S[k]&&n.includes(S[k]))return`Your ${l} subject (${S[k]}) is already one of your H2 subjects.`;if(S.h2.some(s=>s.g&&!s.n))return'Choose a subject for every H2 grade you entered.';if(S.h1&&!S.h1n)return'Choose the subject for your H1 grade.';if(S.mtl&&!S.mtln)return'Choose the subject for your MTL grade.';return''}
+function score(){if(dup())return null;if(S.m=='al'){const r=al(S.h2,S.gp,S.h1,S.mtl);return r&&{...r,x:r.rp,max:70}}if(S.ib.some(g=>!g)||!S.tok||!S.ee||S.ibn.some(n=>!n))return null;const E=S.tok=='E'||S.ee=='E',t=S.ib.reduce((a,g)=>a+ +g,0)+tb(S.tok,S.ee);return{x:ibRP(t),rp:t,lbl:'IB '+t+'/45'+(E?'. An E in TOK or EE means the diploma is not awarded':'')+'. Approximate RP band for comparison only',max:70}}
+function conf(c){let p=0,w=[];if(c.urlPrecision=='exact-programme-page')p=3;else if(c.officialUrl)p=2,w.push('Link goes to a school/faculty page, not the exact programme');else p=1,w.push('No verified official link');const f=flags(c);if(f.length){p=Math.min(p,1);w.push(...f)}return{p,w,flag:f.length>0}}
+function flags(c){const o=[],m=(c.desc||'').match(/\$([\d,]{4,6})/);if(m&&c.sal&&+m[1].replace(/,/g,'')!=c.sal)o.push(`Description cites ${m[0]} but GES field says ${c.sal.toLocaleString()}`);const q=(c.desc||'').match(/#(\d+)/);if(q&&c.qsN&&c.qsN!=999&&+q[1]!=c.qsN)o.push(`Description cites QS #${q[1]} but rank field says #${c.qsN}`);if(c.verificationFlag)o.push(c.verificationFlag);const r=g2rp(c.g10);if(r!==null&&Math.abs(r-c.rp)>.01)o.push('Derived RP does not match the grade profile');return o}
+function recalc(){const s=score();if(S.m=='ib'&&$('#ibt')){const sp=S.ib.reduce((a,g)=>a+ +(g||0),0),b=tb(S.tok,S.ee);$('#ibt').innerHTML=`Subject points <b>${sp}/42</b> · TOK+EE bonus <b>${b==null?'—':'+'+b+'/3'}</b>${S.tok=='E'||S.ee=='E'?'<br><b style="color:var(--hot)">An E in TOK or EE means the IB diploma is not awarded, whatever the total.</b>':''}`}cur=s;const R=515;$('#pr').style.strokeDashoffset=s?(S.m=='ib'?R-R*s.rp/45:R-R*Math.min(1,(s.x-30)/40)):R;$('#sc').textContent=s?(S.m=='al'?s.rp.toFixed(2):s.rp):'—';$('#sl').textContent=s?(S.m=='al'?'Rank Points / 70':'IB points / 45'):'Your score';
+$('#how').textContent=dup()||(s?(S.m=='al'?`Best scenario: ${s.lbl}.${S.h3n&&S.h3?' H3 '+S.h3n+' ('+S.h3+') recorded, no RP effect.':''}`:s.lbl+'. Conversion is approximate, for comparison only.'):'Enter 3 H2 grades and GP to begin.');
+const r=$('#res');r.style.display=s?'block':'none';
+if(!s){let pt=0,mx=S.m=='al'?70:45;if(S.m=='al'){pt=S.h2.filter(z=>z.g).map(z=>H2[z.g]).sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b,0)+(S.gp?H1[S.gp]:0)}else{pt=S.ib.reduce((a,g)=>a+ +(g||0),0)+(tb(S.tok,S.ee)||0)}
+$('#sc').textContent=pt?pt%1?pt.toFixed(2):pt:'—';$('#sl').textContent=pt?(S.m=='al'?'points so far (of 70)':'points so far (of 45)'):'Your score';$('#pr').style.strokeDashoffset=R-R*pt/mx;$('#sum').innerHTML='';return}
+const cn={high:0,try:0,low:0};DB.forEach(c=>cn[vd(c,s.x).k]++);$('#sum').innerHTML=`<span class="vp v-high">${cn.high} highly recommended</span><span class="vp v-try">${cn.try} worth trying</span><span class="vp v-low">${cn.low} unlikely</span>`;wi();list()}
+function wi(){if(S.m!='al'){const sp=S.ib.reduce((a,g)=>a+ +g,0),b=tb(S.tok,S.ee)||0,tot=sp+b,nB=DB.filter(c=>cur.x>=c.rp).length,o=[],cnt=t=>DB.filter(c=>ibRP(t)>=c.rp).length-nB;
+S.ib.forEach((g,i)=>{if(+g<7)o.push([`${S.ibn[i]||'Subject '+(i+1)}: ${g} → ${+g+1}`,1,cnt(tot+1)])});
+const alt=['tok','ee'].map(k=>{const L='EDCBA',j=L.indexOf(S[k]);return j<4?[k.toUpperCase()+': '+S[k]+' → '+L[j+1],(tb(k=='tok'?L[j+1]:S.tok,k=='ee'?L[j+1]:S.ee)||0)-b]:null}).filter(z=>z&&z[1]>0).map(z=>[z[0],z[1],cnt(tot+z[1])]);
+const all=[...alt,...o].sort((x,y)=>y[2]-x[2]||y[1]-x[1]).slice(0,4);$('#wi').innerHTML=all.length?all.map(z=>`<div><span>${z[0]}</span><span class="mono">+${z[1]} pt · ${z[2]>0?'+'+z[2]+' courses within range':'0 new courses'}</span></div>`).join('')+'<div><span class="u">Subject grades are worth 1 point each, so TOK/EE steps that raise the bonus can matter more.</span></div>':'<div>Already at the top grade everywhere.</div>';return}const up=g=>({U:'E',E:'D',D:'C',C:'B',B:'A'})[g],base=cur.rp,nB=DB.filter(c=>cur.x>=c.rp).length,out=[];
+S.h2.forEach((s,i)=>{if(s.g&&up(s.g)){const h=S.h2.map((z,j)=>j==i?{...z,g:up(z.g)}:z),r=al(h,S.gp,S.h1,S.mtl);if(r)out.push([`${s.n||'H2 #'+(i+1)}: ${s.g} → ${up(s.g)}`,r.rp-base,DB.filter(c=>r.rp>=c.rp).length-nB])}});
+if(S.gp&&up(S.gp)){const r=al(S.h2,up(S.gp),S.h1,S.mtl);if(r)out.push([`General Paper: ${S.gp} → ${up(S.gp)}`,r.rp-base,DB.filter(c=>r.rp>=c.rp).length-nB])}
+out.sort((a,b)=>b[2]-a[2]||b[1]-a[1]);$('#wi').innerHTML=out.length?out.slice(0,4).map(o=>`<div><span>${o[0]}</span><span class="mono">${o[1]>0?'+'+o[1].toFixed(2)+' RP':'no change'} · ${o[2]>0?'+'+o[2]+' courses within range':'0 new courses'}</span></div>`).join(''):'<div>Already at the top grade everywhere.</div>'}
+function chips(){const n=u=>DB.filter(c=>!u||c.u==u).length,B=[['','🇸🇬 Singapore'],['NUS','NUS'],['NTU','NTU'],['SMU','SMU']];$('#chips').innerHTML=B.map(b=>`<button class="uc${FU==b[0]?' on':''}" data-u="${b[0]}">${b[1]} <small>${n(b[0])}</small></button>`).join('')+`<button class="uc${WI?' on':''}" data-w="1">✓ Within / above range only</button><span style="flex-basis:100%"></span>`+[['high','★ Highly recommended'],['try','Worth trying'],['low','Unlikely on grades alone']].map(v=>`<button class="uc${VF==v[0]?' on':''}" data-v="${v[0]}">${v[1]} <small>${cur?DB.filter(c=>vd(c,cur.x).k==v[0]).length:0}</small></button>`).join('')}
+function list(){if(!cur)return;chips();const q=$('#q').value.toLowerCase(),u=FU,f=$('#fc').value,so=$('#so').value,x=cur.x;
+let a=DB.map((c,i)=>({c,i})).filter(({c})=>(!u||c.u==u)&&(!WI||cur.x>=c.rp)&&(!VF||vd(c,cur.x).k==VF)&&(!+$('#fs').value||(c.sal||0)>=+$('#fs').value)&&(!+$('#fe').value||(c.emp||0)>=+$('#fe').value)&&(!f||c.cat==f)&&(!favOnly||fav.has(key(c)))&&(!q||(c.n+c.u+(c.careers||[]).join(' ')+c.desc).toLowerCase().includes(q)));
+a.sort((p,q)=>so=='h'?q.c.rp-p.c.rp:so=='s'?(q.c.sal||0)-(p.c.sal||0):so=='e'?(q.c.emp||0)-(p.c.emp||0):Math.abs(x-p.c.rp)-Math.abs(x-q.c.rp));
+$('#cnt').textContent=a.length+' PROGRAMMES · POSITION IS HISTORICAL, NOT A PREDICTION';
+$('#cards').innerHTML=a.map(({c,i},n)=>card(c,i,x,n)).join('')||'<div class="empty">Nothing matches those filters.</div>';ui()}
+function vd(c,x){const m=Math.round((x-c.rp)*100)/100,rq=REQ[c.cat],nm=(S.m=='al'?S.h2.map(s=>s.n||''):S.ibn).join('|').toLowerCase(),miss=!!rq&&!rq.every(r=>nm.includes(r)),gate=/interview|portfolio/i.test((c.igpNote||'')+(c.desc||''));
+const k=m<-2?'low':(m<2||miss)?'try':'high',L={high:'★ Highly recommended',try:'Worth trying',low:'Unlikely on grades alone'},w=[[`Your score ${x.toFixed(2)} vs published 10th-percentile reference ${c.rp}: ${m>=0?'+':''}${m.toFixed(2)} RP`,m<-2?'#EF4444':m<2?'#F59E0B':'#16A34A']];
+if(miss)w.push([`Subject guidance: ${rq.join(' + ')} not detected in your subjects (category-level advice, not a verified requirement)`,'#F59E0B']);
+if(gate)w.push(['An interview or portfolio is part of selection, so grades alone never decide the outcome','#8B5CF6']);
+w.push([k=='high'?'Rule: at least 2 RP above the published 10th percentile, and no subject gap detected':k=='try'?'Rule: within 2 RP below the 10th percentile, or just above it, or a subject gap was detected':'Rule: more than 2 RP below the 10th percentile. Roughly 10% of admitted students sat below that line, so this is not impossible, only less supported by the grades','#6B7280']);
+return{k,l:L[k],m,w,miss,gate}}
+function ruler(c,x,big){const hi=g2rp(c.g90)||70,sc=v=>Math.max(0,Math.min(100,(v-35)/35*100)),a=sc(c.rp-2),b=sc(c.rp),e=sc(hi),px=sc(x),sg=(l,w,bg)=>`<i style="left:${l}%;width:${Math.max(0,w)}%;background:${bg}"></i>`;
+return`<div class="zr${big?' big':''}">${big?`<div class="bub" style="left:${px}%">You · ${x.toFixed(2)}</div>`:''}<div class="zt">${sg(0,a,'#FCA5A5')}${sg(a,b-a,'#FDE68A')}${sg(b,e-b,'linear-gradient(90deg,#86EFAC,#22C55E)')}${sg(e,100-e,'#15803D')}</div><u class="pin" style="left:${px}%"></u></div>${big?`<div class="zl"><span style="width:${a}%">Below</span><span style="width:${b-a}%">Just under</span><span style="width:${e-b}%">Middle 80% of admitted students</span><span style="width:${100-e}%">Top 10%</span></div>`:''}<div class="rl"><span>10th · ${c.g10} (RP ${c.rp})</span><span>90th · ${c.g90} (RP ${hi})</span></div>`}
+function ruler_old(c,x){const hi=g2rp(c.g90)||70,L=40,sc=v=>Math.max(0,Math.min(100,(v-L)/30*100));return`<div class="ruler"><i style="left:${sc(c.rp)}%;width:${Math.max(2,sc(hi)-sc(c.rp))}%"></i><u style="left:${sc(x)}%"></u></div><div class="rl"><span>10th · ${c.g10}</span><span>90th · ${c.g90}</span></div>`}
+function card(c,i,x,n){const k=pos(x,c),P=POS[k],cf=conf(c),V=vd(c,x);return`<div class="c" data-i="${i}" style="animation-delay:${Math.min(n,14)*35}ms"><input type="checkbox" class="cmpk" data-i="${i}" ${cmp.has(i)?'checked':''} aria-label="Compare"><button class="star${fav.has(key(c))?' on':''}" data-f="${i}" aria-label="Shortlist">${fav.has(key(c))?'★':'☆'}</button><span class="u">${c.u} · ${CAT[c.cat]}</span><h3>${c.n}</h3><span class="vp v-${V.k}">${V.l}</span>${ruler(c,x)}<div class="pt">${P[0]} · ${V.m>=0?'+':''}${V.m.toFixed(2)} RP vs 10th pct</div><div class="meta">${c.sal?`<span>SGD ${c.sal.toLocaleString()}/mo</span>`:''}${c.emp?`<span>${c.emp}% employed</span>`:''}${c.qs&&c.qsN!=999?`<span>QS ${c.qs}</span>`:''}<span title="${cf.w.join('; ')||'Exact official link, no flags'}">Data <span class="tr3${cf.p<3?' w':''}">${[1,2,3].map(j=>`<s class="${j<=cf.p?'f':''}"></s>`).join('')}</span></span></div></div>`}
+function strat(){const el=$('#strat');if(!cur)return;const T={dream:['Dream','#EF4444'],target:['Target','#F5A524'],safer:['Safer','#16A34A']},g={dream:[],target:[],safer:[]};
+DB.forEach((c,i)=>{if(fav.has(key(c))){const k=pos(cur.x,c);g[k=='above'?'safer':k=='within'||k=='low'?'target':'dream'].push([c,i])}});
+el.innerHTML=Object.keys(T).map(k=>`<div class="col" style="--t:${T[k][1]}"><h4><span>${T[k][0]} · ${g[k].length}</span></h4>${g[k].map(([c,i])=>`<div class="mi" onclick="open_(${i})"><span>${c.n} <span class="u">${c.u}</span></span><span class="mono">${c.rp}</span></div>`).join('')||'<p class="u">Star courses to place them here.</p>'}</div>`).join('')}
+function dash(){const f=[...fav].map(k=>DB.findIndex(c=>key(c)==k)).filter(i=>i>=0);$('#dfav').innerHTML=f.map(i=>`<div class="mi" onclick="cur?open_(${i}):go('#tool')"><span>${DB[i].n} <span class="u">${DB[i].u}</span></span><span class="mono">×</span></div>`).join('')||'<p class="u">No favourites yet. Tap ☆ on any course.</p>';
+$('#dhist').innerHTML=hist.map(x=>`<div class="mi" style="cursor:default"><span>${x.n.join(' · ')}</span><span class="u">${new Date(x.t).toLocaleDateString('en-SG',{day:'numeric',month:'short'})}</span></div>`).join('')||'<p class="u">Compare 2–3 courses to build history.</p>'}
+function clearDash(){if(!confirm('Clear favourites and comparison history on this device?'))return;fav=new Set();hist=[];try{localStorage.removeItem('cs_fav');localStorage.removeItem('cs_hist')}catch(e){}dash();list()}
+function plan(k){const f=PLAN_FIELDS.find(z=>z.cat==k),cs=DB.filter(c=>c.cat==k),cc=CC[k];document.querySelectorAll('#pf .pf').forEach(b=>b.classList.toggle('on',b.dataset.k==k));const r=$('#pr2');r.style.display='block';r.innerHTML=`<h3>${f.label}</h3><div style="margin:10px 0">${f.must.map(s=>`<span class="chip" style="border-color:#EF4444">Required by most · ${s}</span>`).join('')}${f.rec.map(s=>`<span class="chip">Helps · ${s}</span>`).join('')||''}${!f.must.length&&!f.rec.length?'<span class="chip">No strict requirement</span>':''}</div><p class="sub" style="margin:0"><b>${cs.length}</b> tracked courses across ${new Set(cs.map(c=>c.u)).size} universities, with published 10th-percentile references from RP ${Math.min(...cs.map(c=>c.rp))} to RP ${Math.max(...cs.map(c=>c.rp))}. These are typical requirements, not universal rules. Check each course.</p>`}
+function schol(){const u=$('#sU').value,c=$('#sC').value,b=$('#sB').value,L=SCHOLARSHIPS.filter(s=>(!u||s.uni.includes(u))&&(!c||s.cit.includes(c)||s.cit=='Any')&&(!b||s.bond==b));$('#sl2').innerHTML=L.map(s=>`<div class="sch"><span class="u">${s.uni}</span><b>${s.name}</b><p><b style="display:inline">Coverage:</b> ${s.amount}</p><p>Who: ${s.cit} · Bond: ${s.bond=='varies'?'depends':s.bond=='no'?'none beyond standard Tuition Grant terms':s.bond}</p><p>${s.notes}</p><p><a target="_blank" rel="noopener" href="${s.link}">Official page ↗</a></p></div>`).join('')||'<p class="u">No scholarships match.</p>'}
+function ui(){strat();dash();$('#fn').textContent=fav.size;$('#tn').textContent=cmp.size+' selected';$('#tray').classList.toggle('s',cmp.size>0)}
+const CC={comp:'#3B6BFF',eng:'#F59E0B',biz:'#16A34A',law:'#8B5CF6',med:'#EF4444',sci:'#06B6D4',arts:'#D946EF',soc:'#10B981',dblmajor:'#B45309'};
+const avg=(a,f)=>{const v=a.map(f).filter(Boolean);return v.length?Math.round(v.reduce((t,z)=>t+z,0)/v.length):0};
+const bar=(l,v,m,f,me,d)=>`<div class="br${me?' me':''}"><span>${l}</span><div class="bh"><i style="--w:${Math.min(100,v/m*100)}%;--d:${d||.2}s${me?'':';--bc:var(--mut)'}"></i></div><b data-n="${v}" data-f="${f||''}">${v}</b></div>`;
+function qsTrend(u){const d=QS_TREND[u];if(!d)return'<p class="note">SMU is a specialist institution and is not ranked in the overall QS World University Rankings, so no trend is shown rather than inventing one.</p>';const w=300,hh=120,pl=26,r=d.map(z=>z.r),mn=Math.min(...r),mx=Math.max(...r),rg=Math.max(1,mx-mn),xs=(w-pl-12)/(d.length-1),P=d.map((z,i)=>[pl+i*xs,22+(z.r-mn)/rg*(hh-48)]);
+return`<svg viewBox="0 0 ${w} ${hh}" style="width:100%"><path class="draw" d="${P.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1)).join('')}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round"/>${P.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="var(--acc2)"/><text x="${q[0]}" y="${q[1]-8}" font-size="9" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono">#${d[i].r}</text><text x="${q[0]}" y="${hh-4}" font-size="8" text-anchor="middle" fill="var(--mut)" font-family="JetBrains Mono">${String(d[i].y).slice(2)}</text>`).join('')}</svg>`}
+function open_(i){const c=DB[i],x=cur.x,k=pos(x,c),P=POS[k],cf=conf(c),gap=Math.round((c.rp-x)*100)/100,req=REQ[c.cat],names=S.h2.map(s=>s.n.toLowerCase()).join('|'),miss=req&&S.m=='al'&&!req.every(r=>names.includes(r)),hi=g2rp(c.g90),cc=CC[c.cat]||'#5B5BF0',n=(()=>{let d=0;return()=>(d+=.08).toFixed(2)})();
+const sameF=DB.filter(z=>z.cat==c.cat),sameU=DB.filter(z=>z.u==c.u),aF=avg(sameF,z=>z.sal),aU=avg(sameU,z=>z.sal),aA=avg(DB,z=>z.sal),mxS=Math.max(c.sal||0,aF,aU,aA,1)*1.08;
+const eF=avg(sameF,z=>z.emp),eA=avg(DB,z=>z.emp);
+// grade slot chart
+let slots='';if(S.m=='al'&&g2rp(c.g10)!==null){const y=S.h2.filter(s=>s.g).sort((p,q)=>H2[q.g]-H2[p.g]).slice(0,3).map(s=>s.g).concat([S.gp]),A=c.g10.split('/')[0],B=c.g90.split('/')[0],G=[...A,c.g10.split('/')[1]],T=[...B,c.g90.split('/')[1]];
+slots=G.map((g,j)=>{const m=j<3?20:10,t=j<3?H2:H1;return`<div class="br"><span>${j<3?'H2 slot '+(j+1):'General Paper'}</span><div style="display:grid;gap:3px"><div class="bh" title="10th percentile"><i style="--w:${t[g]/m*100}%;--bc:var(--mut);--d:${.2+j*.1}s"></i></div><div class="bh" title="You"><i style="--w:${(t[y[j]]||0)/m*100}%;--d:${.3+j*.1}s"></i></div><div class="bh" title="90th percentile"><i style="--w:${t[T[j]]/m*100}%;--bc:linear-gradient(90deg,#F5A524,#FF6B6B);--d:${.4+j*.1}s"></i></div></div><b>${g}·${y[j]||'–'}·${T[j]}</b></div>`}).join('')+'<div class="rl" style="margin-top:6px"><span>grey = 10th pct</span><span>blue = you</span><span>orange = 90th pct</span></div>'}
+const f=QS_FACULTY_2026[CAT_TO_FACULTY[c.cat]],fb=f?Object.entries(f).map(([u,r])=>bar(u+(u==c.u?' ·this uni':''),45-r,45,'#'+r,u==c.u,.3)).join('').replace(/data-n="(\d+)" data-f="#(\d+)"[^>]*>\d+/g,(m,a,r)=>`>#${r}`):'';
+const sim=DB.map((z,j)=>[z,j]).filter(([z])=>z.cat==c.cat&&z.n!=c.n).sort((p,q)=>Math.abs(p[0].rp-c.rp)-Math.abs(q[0].rp-c.rp)).slice(0,4);
+const aba=UNI_ABA[c.u],int=/interview/i.test(c.igpNote+c.desc),por=/portfolio/i.test(c.igpNote+c.desc);
+const V=vd(c,x),sec=(t,b,r)=>`<div class="sec" style="--d:${n()}s"><h4><span>${t}</span><span>${r||''}</span></h4>${b}</div>`;
+$('#dd').innerHTML=`<div class="hd" style="--cc:${cc}"><button class="x" onclick="dg.close()" aria-label="Close">✕</button><span class="u" style="color:${cc}">${CAT[c.cat].toUpperCase()} · ${c.u} · ${c.dur} · ${c.award}</span><h2 class="disp" style="font-size:clamp(24px,5vw,34px);margin:4px 0 10px">${c.n}</h2><span class="pill" style="background:${P[2]};color:${P[1]}">${P[0]}</span> ${int?'<span class="chip">◆ Interview</span>':''}${por?'<span class="chip">◆ Portfolio</span>':''}${c.emp>=99?'<span class="chip">★ 100% employed</span>':''}</div>`+
+sec('Where you stand',`<div style="margin-bottom:6px"><span class="vp v-${V.k}" style="font-size:14px">${V.l}</span></div>`+ruler(c,x,1)+`<p class="note">${hi&&x>=c.rp&&x<=hi?`You sit about <b>${Math.round((x-c.rp)/(hi-c.rp)*100)}%</b> of the way along the published range, from the 10th-percentile profile to the 90th. This is a position on the line between two published points, not a percentile ranking.`:x<c.rp?`You are <b>${(c.rp-x).toFixed(2)} RP</b> below where the published range begins.`:`You are above the published 90th-percentile profile.`} By definition the middle 80% of admitted students sat between those two points.</p>`+`<p class="note" style="margin-top:0">${gap>0?`You are <b>${gap} RP</b> below the 10th-percentile reference (${c.rp}). One H2 step such as B→A is worth +2.5 RP, and one H1 step +1.25 RP before rebasing.`:`You are <b>${Math.abs(gap)} RP</b> above the 10th-percentile reference (${c.rp})${hi?` and ${(hi-x>0?hi-x:0).toFixed(2)} RP short of the 90th (${hi})`:''}.`} The 10th percentile is not a cut-off: about 10% of admitted students sat below it.</p>`,P[0])+
+sec('Why this verdict',`<div class="why">${V.w.map(z=>`<div style="--c:${z[1]}">${z[0]}</div>`).join('')}</div><p class="u" style="margin-top:8px">A rule-based guide from historical grade profiles, not an admission prediction. Interviews, portfolios, competition and the year's applicant pool all matter.</p>`)+(FIXES.some(z=>z.c==c)?`<div class="note" style="--d:0s"><b>Figure corrected in UnifinderSg 5.0:</b> ${FIXES.find(z=>z.c==c).t} ${sourceBadge('smu_ges25')}</div>`:'')+(slots?sec('Grade-by-grade: 10th vs you vs 90th',slots,sourceBadge(c.u=='NUS'?'nus_igp':c.u=='NTU'?'ntu_igp':'smu_igp')):'')+
+sec('Graduate outcomes (GES 2025)',`<div class="two"><div>${c.sal?bar('This programme',c.sal,mxS,'S$',1)+bar('Field average',aF,mxS,'S$',0,.3)+bar(c.u+' average',aU,mxS,'S$',0,.4)+bar('All tracked',aA,mxS,'S$',0,.5):'<p class="note">No verified salary data.</p>'}<p class="u" style="margin-top:8px">Averages are means of tracked programmes' medians, calculated by UnifinderSg, not an official figure.</p></div><div>${c.emp?`<div class="mini"><svg width="120" height="120" viewBox="0 0 120 120"><circle class="t" cx="60" cy="60" r="50"/><circle class="p" cx="60" cy="60" r="50" style="--o:${314-314*c.emp/100}"/></svg><div><span data-n="${c.emp}" data-f="%">${c.emp}%</span><small>employed</small></div></div><p class="u" style="text-align:center;margin-top:8px">field avg ${eF}% · all ${eA}%</p>`:''}</div></div>`,c.u=='SMU'&&c.sal?sourceBadge('smu_ges25')+' '+sourceBadge('ges'):sourceBadge('ges'))+
+sec('At a glance',`<div class="facts"><div><small>Intake</small><b>${c.in||'—'}</b></div><div><small>10th pct grades</small><b>${c.g10}</b></div><div><small>90th pct grades</small><b>${c.g90}</b></div><div><small>QS subject</small><b>${c.qs||'—'}</b></div></div>`+`<p>${c.desc}</p>${c.igpNote?`<div class="note">${c.igpNote}</div>`:''}`,sourceBadge('unipath_synthesis'))+
+(fb?sec(CAT_TO_FACULTY[c.cat]+' · QS 2026 faculty rank',fb+'<p class="u">Shorter bar = lower (worse) rank. QS ranks broad faculty areas, not individual majors.</p>',sourceBadge('qs_faculty')):'')+
+sec(c.u+' overall QS trend',qsTrend(c.u),sourceBadge('qs_overall'))+
+((c.employerTypes||[]).length?sec('Typical employer sectors',c.employerTypes.map(t=>`<span class="chip">${t}</span>`).join('')+'<p class="u">Sector categories, not named hiring data.</p>'):'')+
+((c.careers||[]).length?sec('Career pathways',c.careers.map(t=>`<span class="chip">${t}</span>`).join('')):'')+
+(aba?sec('Beyond grades: what '+c.u+' looks for',`<p style="color:var(--mut);font-size:14px">${aba.desc}</p>`):'')+
+(miss?`<div class="note w">Category guidance: ${req.join(' + ')} not detected in your subjects. General advice for the field, not a verified requirement.</div>`:'')+
+`<div class="note${cf.w.length?' w':''}"><b>Data confidence ${cf.p}/3.</b> ${cf.w.length?cf.w.join(' · '):'Exact official programme link and no cross-check flags.'}</div>`+
+sec('Also consider',sim.map(([z,j])=>`<div class="sim" onclick="open_(${j})"><span><b>${z.n}</b> <span class="u">${z.u}</span></span><span class="mono">ref ${z.rp}</span></div>`).join(''))+
+`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${c.officialUrl?`<a class="btn p" style="text-decoration:none" target="_blank" rel="noopener" href="${c.officialUrl}">Official page ↗</a>`:''}<button class="btn" onclick="tog(${i})">${fav.has(key(c))?'★ Remove from shortlist':'☆ Add to shortlist'}</button></div>`;
+$('#dd').scrollTop=0;dg.open||dg.showModal();document.querySelectorAll('#dd [data-n]').forEach(e=>{const t=+e.dataset.n,s=e.dataset.f,st=performance.now();(function f(now){const q=Math.min(1,(now-st)/1000);e.textContent=(s=='S$'?'S$'+Math.round(t*q).toLocaleString():Math.round(t*q)+(s||''));if(q<1)requestAnimationFrame(f)})(st)})}
+function tog(i){const k=key(DB[i]);fav.has(k)?fav.delete(k):fav.add(k);try{localStorage.setItem('cs_fav',JSON.stringify([...fav]))}catch(e){}dg.close();list()}
+function openCmp(){if(cmp.size<2){alert('Pick at least 2 courses (tick the box on a card).');return}const cs=[...cmp].map(i=>DB[i]),best=(f,hi=1)=>{const v=cs.map(f).filter(z=>z!=null);return v.length?hi?Math.max(...v):Math.min(...v):null};
+const R=[['University',c=>c.u],['Field',c=>CAT[c.cat]],['Your position',c=>POS[pos(cur.x,c)][0]],['10th pct grades',c=>c.g10],['90th pct grades',c=>c.g90],['Salary (GES)',c=>c.sal?'SGD '+c.sal.toLocaleString():'—',c=>c.sal],['Employment',c=>c.emp?c.emp+'%':'—',c=>c.emp],['QS subject',c=>c.qs||'—'],['Intake',c=>c.in||'—'],['Duration',c=>c.dur],['Data confidence',c=>conf(c).p+'/3',c=>conf(c).p]];
+$('#dd').innerHTML=`<button class="x" onclick="dg.close()" aria-label="Close">✕</button><h2 class="disp" style="font-size:28px;margin-bottom:12px">Side by side</h2><div style="overflow:auto"><table><tr><th></th>${cs.map(c=>`<th>${c.n}</th>`).join('')}</tr>${R.map(r=>`<tr><th>${r[0]}</th>${cs.map(c=>`<td class="${r[2]&&r[2](c)!=null&&r[2](c)==best(r[2])&&cs.length>1?'best':''}">${r[1](c)}</td>`).join('')}</tr>`).join('')}</table></div><p class="note">Highlighted cells are the best value among the courses you picked. They are not a recommendation.</p>`;hist.unshift({n:cs.map(c=>c.n),t:Date.now()});hist=hist.slice(0,6);try{localStorage.setItem('cs_hist',JSON.stringify(hist))}catch(e){}dash();dg.showModal()}
+function csv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',r=[['University','Course','10th pct','90th pct','10th RP (derived)','Your score','Position','Salary','Employment','Intake','Confidence']];DB.forEach(c=>r.push([c.u,c.n,c.g10,c.g90,c.rp,cur.x,POS[pos(cur.x,c)][0],c.sal,c.emp,c.in,conf(c).p+'/3']));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(z=>z.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download='unifindersg.csv';a.click()}
+function share(){location.hash='s='+btoa(JSON.stringify(S));navigator.clipboard?.writeText(location.href).then(()=>alert('Link copied. Your grades live inside the link only.'),()=>prompt('Copy:',location.href))}
+function demo(){S.m='al';S.h2=[{n:'Mathematics',g:'A'},{n:'Economics',g:'A'},{n:'Chemistry',g:'B'},{n:'Physics',g:'C'}];S.gp='B';S.h1='A';S.h1n='Geography';S.mtl='B';S.mtln='Chinese Language (H1)';S.h3n='Physics';S.h3='Merit';S.h2[3]={n:'Biology',g:'C'};sync();go('#tool')}
+function sync(){document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.m==S.m));form();recalc()}
+function audit(){const all=DB.map(c=>({c,f:flags(c),p:conf(c).p})),fl=all.filter(a=>a.f.length),ex=all.filter(a=>a.p==3).length,nl=all.filter(a=>!a.c.officialUrl).length;$('#n2').textContent=fl.length;
+$('#aud').innerHTML=`<div class="card"><h3>${fl.length} flagged record${fl.length==1?'':'s'}</h3>${fl.map(a=>`<p class="note w"><b>${a.c.u} ${a.c.n}</b><br>${a.f.join('<br>')}</p>`).join('')||'<p class="sub">No cross-field contradictions found.</p>'}</div><div class="card"><h3>${FIXES.length} corrections applied</h3>${FIXES.map(z=>`<p class="note"><b>${z.c.u} ${z.c.n}</b><br>${z.t}</p>`).join('')}<p class="u">Source: ${sourceBadge('smu_ges25')} Other programmes' salaries have not yet been re-checked against 2025 releases.</p></div><div class="card"><h3>Link precision</h3><p class="sub"><b>${ex}</b> of ${DB.length} programmes link to an exact official programme page. <b>${nl}</b> have no verified link and are labelled so, never guessed.</p></div><div class="card"><h3>Checks run on load</h3><p class="sub">Derived RP vs grade profile · 90th ≥ 10th · salary and QS figures in text vs data fields · open verification flags · official-link coverage.</p></div>`}
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(k){const i=t.dataset.i,v=t.value;if(k=='n'||k=='g')S.h2[i][k]=v;else if(k=='ib')S.ib[i]=v;else if(k=='ibn')S.ibn[i]=v;else S[k]=v;recalc()}});
+document.addEventListener('click',e=>{const t=e.target,uu=t.closest('.uc');if(uu){if(uu.dataset.w)WI=!WI;else if(uu.dataset.v)VF=VF==uu.dataset.v?'':uu.dataset.v;else FU=uu.dataset.u;list();return}const b=t.closest('#seg button'),f=t.dataset.f,c=t.closest('.c');if(b){S.m=b.dataset.m;sync()}else if(f!==undefined){tog0(+f)}else if(t.classList.contains('cmpk')){const i=+t.dataset.i;if(t.checked){if(cmp.size>=3){t.checked=false;alert('Compare up to 3 courses.');return}cmp.add(i)}else cmp.delete(i);ui()}else if(c)open_(+c.dataset.i)});
+function tog0(i){const k=key(DB[i]);fav.has(k)?fav.delete(k):fav.add(k);try{localStorage.setItem('cs_fav',JSON.stringify([...fav]))}catch(e){}list()}
+document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.c');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
+['q','fc','so','fs','fe'].forEach(id=>$('#'+id).addEventListener('input',list));
+$('#ff').onclick=()=>{favOnly=!favOnly;$('#ff').classList.toggle('on',favOnly);list()};
+$('#th').onclick=()=>{const d=document.documentElement,t=d.dataset.t=='dark'?'light':'dark';d.dataset.t=t;try{localStorage.setItem('cs_t',t)}catch(e){}};
+document.addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|SELECT/.test(document.activeElement.tagName)&&cur){e.preventDefault();$('#q').focus()}});
+$('#fc').innerHTML+=Object.entries(CAT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+try{const h=location.hash.match(/s=(.+)/);if(h)Object.assign(S,JSON.parse(atob(decodeURIComponent(h[1]))))}catch(e){}
+try{$('#rem').checked=localStorage.getItem('cs_rem')=='1'}catch(e){}$('#rem').onchange=e=>{try{localStorage.setItem('cs_rem',e.target.checked?'1':'0');if(!e.target.checked)localStorage.removeItem('cs_g')}catch(x){}};
+try{if(localStorage.getItem('cs_rem')=='1'&&!location.hash){const g=JSON.parse(localStorage.getItem('cs_g')||'null');if(g)Object.assign(S,g)}}catch(e){}
+document.addEventListener('input',()=>{try{if($('#rem').checked)localStorage.setItem('cs_g',JSON.stringify(S))}catch(e){}});
+$('#pf').innerHTML=PLAN_FIELDS.map(f=>`<button class="pf" data-k="${f.cat}" style="--cc:${CC[f.cat]}" onclick="plan('${f.cat}')"><b>${f.label}</b><small>${f.sub}</small></button>`).join('');
+['sU','sC','sB'].forEach(i=>$('#'+i).onchange=schol);schol();dash();if(!Array.isArray(S.ibn)||S.ibn.length!=6)S.ibn=['','','','','',''];if(!Array.isArray(S.ib)||S.ib.length!=6)S.ib=['','','','','',''];if(!'ABCDE'.includes(S.tok||'A'))S.tok='';const FEED={nus_igp:'10th/90th grade profiles for NUS courses',ntu_igp:'10th/90th grade profiles for NTU courses',smu_igp:'10th/90th grade profiles for SMU courses',smu_ges25:'SMU salary corrections (2025 survey)',ges:'Median salary and employment rates',qs_subject:'QS subject ranks on cards',qs_faculty:'QS faculty-area chart',qs_overall:'University QS trend chart',rp_derived:'RP values converted from grade strings',unipath_synthesis:'Summaries, careers, employer sectors'};
+$('#srct').innerHTML=Object.entries(SOURCES).map(([k,s])=>`<tr><td>${FEED[k]||s.title}</td><td>${s.url?`<a target="_blank" rel="noopener" href="${s.url}">${s.org} ↗</a>`:s.org}</td><td>${s.academicYear||'—'}</td><td>${s.status}</td><td>${s.lastVerified||'Not recorded'}</td></tr>`).join('')+[['Rank Points rules (3 H2 + GP, rebased /70)','MOE revised University Admission Score, as restated in NUS, NTU and SMU admissions FAQs','AY2026','Official rule'],['Scholarship details','NUS, NTU, SMU and MOE scholarship pages (linked on each card)','Checked Aug 2026','Official, changes yearly'],['H2 / H1 / H3 / MTL subject lists','SEAB syllabuses examined for school candidates','2026','Official'],['IB subject groups','International Baccalaureate Diploma Programme subject groups','2026','Official'],['IB total to RP band','UnifinderSg approximation, not an official equivalence','—','Derived']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>—</td></tr>`).join('');
+audit();sync();
+</script></body></html>
